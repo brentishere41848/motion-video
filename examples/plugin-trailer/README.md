@@ -9,4 +9,4 @@ To run it:
    `ffmpeg -ss 375.71 -t 46.5 -i aphelion.mp3 -af "afade=t=in:d=0.8,aresample=48000" audio/music.wav`
 4. `node audio/sfx.mjs && node audio/mix.mjs && node render.mjs video`
 
-The music is not included (CC BY 4.0: credit "Aphelion" by Scott Buckley, www.scottbuckley.com.au).
+The rendered result (720p) is `plugin-trailer.mp4`. The music file is not included (CC BY 4.0: credit "Aphelion" by Scott Buckley, www.scottbuckley.com.au).
