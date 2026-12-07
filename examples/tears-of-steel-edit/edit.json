@@ -27,34 +27,52 @@
     {
       "src": "clips/tos.mov",
       "in": 70.2,
-      "until": 12,
+      "until": 11,
       "push": [
         1,
-        1.07
+        1.06
       ],
       "note": "a13 Amsterdam in ruins"
     },
     {
       "src": "clips/tos.mov",
-      "in": 85.6,
-      "until": 15,
-      "push": [
-        1,
-        1.05
-      ],
-      "note": "a17 the ship in the scope"
-    },
-    {
-      "src": "clips/tos.mov",
       "in": 383.2,
-      "until": "hit 0",
+      "until": 20,
       "ignoreSourceCuts": true,
       "note": "a81-a85 Celia and Thom"
     },
     {
       "src": "clips/tos.mov",
+      "in": 86,
+      "until": 22,
+      "push": [
+        1,
+        1.06
+      ],
+      "note": "a17 the ship in the scope"
+    },
+    {
+      "src": "clips/tos.mov",
+      "in": 82.4,
+      "until": 24,
+      "note": "a16 sniper"
+    },
+    {
+      "src": "clips/tos.mov",
+      "in": 92.7,
+      "until": 25.5,
+      "note": "a18 close-up: the trigger"
+    },
+    {
+      "src": "clips/tos.mov",
+      "in": 434.5,
+      "until": 26.98,
+      "note": "a98 on the tower"
+    },
+    {
+      "src": "clips/tos.mov",
       "in": 441.4,
-      "until": 26,
+      "until": 28.5,
       "flash": 1,
       "shake": 14,
       "note": "a101 explosion"
@@ -62,13 +80,13 @@
     {
       "src": "clips/tos.mov",
       "in": 431.9,
-      "until": 28,
+      "until": 30.5,
       "note": "a97 soldier runs"
     },
     {
       "src": "clips/tos.mov",
       "in": 452,
-      "until": 30,
+      "until": 33.22,
       "push": [
         1,
         1.05
@@ -77,40 +95,61 @@
     },
     {
       "src": "clips/tos.mov",
-      "in": 492.9,
-      "until": 32,
-      "note": "a116 robots in the church"
+      "in": 473.3,
+      "until": 35,
+      "flash": 1,
+      "note": "a108 the street"
     },
     {
       "src": "clips/tos.mov",
-      "in": 485.7,
-      "until": 34,
-      "note": "a113 the hall"
-    },
-    {
-      "src": "clips/tos.mov",
-      "in": 470.2,
-      "until": 36,
+      "in": 470,
+      "until": 37,
       "note": "a107 impact"
     },
     {
       "src": "clips/tos.mov",
+      "in": 497.6,
+      "until": 38.5,
+      "note": "a118 robot"
+    },
+    {
+      "src": "clips/tos.mov",
+      "in": 492.6,
+      "until": 40,
+      "note": "a116 robots in the church"
+    },
+    {
+      "src": "clips/tos.mov",
+      "in": 489.6,
+      "until": 41.98,
+      "note": "a115 the machine in the hall"
+    },
+    {
+      "src": "clips/tos.mov",
+      "in": 485.7,
+      "until": 44.01,
+      "flash": 1,
+      "note": "a113 the hall"
+    },
+    {
+      "src": "clips/tos.mov",
+      "in": 428,
+      "until": 46,
+      "flash": 1.5,
+      "shake": 18,
+      "note": "a96 Barley fires, on the biggest hit"
+    },
+    {
+      "src": "clips/tos.mov",
       "in": 517.95,
-      "until": 39,
+      "until": 49,
       "note": "a126 Thom"
     },
     {
       "src": "clips/tos.mov",
       "in": 406.5,
-      "until": 41.23,
-      "note": "a89 Thom: I'm sorry"
-    },
-    {
-      "src": "clips/tos.mov",
-      "in": 64.6,
       "until": "end",
-      "allowBlack": true,
-      "note": "a12 the film's title"
+      "note": "a89 Thom: I'm sorry"
     }
   ],
   "voice": [
@@ -132,21 +171,21 @@
       "file": "voice/sep/htdemucs/scene-b/vocals.wav",
       "from": 2.95,
       "to": 12.2,
-      "at": 14.75,
+      "at": 10.75,
       "gain": 1.7
     },
     {
       "file": "voice/sep/htdemucs/scene-c/vocals.wav",
       "from": 3,
       "to": 6.05,
-      "at": 36.05,
+      "at": 46.05,
       "gain": 1.7
     },
     {
       "file": "voice/sep/htdemucs/scene-b/vocals.wav",
       "from": 26.8,
       "to": 28.05,
-      "at": 39.3,
+      "at": 49.3,
       "gain": 1.7
     }
   ],
@@ -218,91 +257,91 @@
     },
     {
       "text": "You",
-      "at": 15
+      "at": 11
     },
     {
       "text": "broke",
-      "at": 15.52
+      "at": 11.52
     },
     {
       "text": "my",
-      "at": 15.92
+      "at": 11.92
     },
     {
       "text": "heart.",
-      "at": 16.26
+      "at": 12.26
     },
     {
       "text": "I know.",
-      "at": 17.76
+      "at": 13.76
     },
     {
       "text": "You",
-      "at": 18.9
+      "at": 14.9
     },
     {
       "text": "forgot",
-      "at": 19.1
+      "at": 15.1
     },
     {
       "text": "me",
-      "at": 19.48
+      "at": 15.48
     },
     {
       "text": "on",
-      "at": 19.84
+      "at": 15.84
     },
     {
       "text": "Earth.",
-      "at": 20.08
+      "at": 16.08
     },
     {
       "text": "I know.",
-      "at": 21.1
+      "at": 17.1
     },
     {
       "text": "I",
-      "at": 22.14
+      "at": 18.14
     },
     {
       "text": "should",
-      "at": 22.44
+      "at": 18.44
     },
     {
       "text": "just",
-      "at": 22.72
+      "at": 18.72
     },
     {
       "text": "crush",
-      "at": 23.14
+      "at": 19.14
     },
     {
       "text": "you.",
-      "at": 23.52
+      "at": 19.52
     },
     {
       "text": "The",
-      "at": 36.95
+      "at": 46.95
     },
     {
       "text": "world's",
-      "at": 37.35
+      "at": 47.35
     },
     {
       "text": "changed,",
-      "at": 37.71
+      "at": 47.71
     },
     {
       "text": "Celia.",
-      "at": 38.23
+      "at": 48.23
     },
     {
       "text": "I'm",
-      "at": 39.33
+      "at": 49.33
     },
     {
       "text": "sorry.",
-      "at": 39.72
+      "at": 49.72
     }
   ],
   "wordStyle": {

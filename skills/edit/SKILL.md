@@ -73,6 +73,8 @@ A real edit is **not** "many fast cuts". The edits users called "real" had calm 
   - The quiet build goes under the setup.
   - The climax goes under the action.
   - The drop or the end goes on the title or the death.
+- **Check the shape, do not assume it.** Print the energy of the full track per 2 s and pick a window that really goes quiet, rises, then breaks loose. A section that is loud all the way through was rejected as "it does not fit the sound": the dialogue had nothing quiet to sit on. See `examples/tears-of-steel-edit/`.
+- A short excerpt can be read at a double or 1.5x tempo: pass the real tempo with `--bpm=`.
 - If the music must stop on a moment ("the music cuts out at the death"), pick the excerpt so that a phrase boundary or the peak lands **exactly** on that moment, then cut it with a 12 ms fade.
 - If you join parts (track A, silence, track B), take the cut times of each part from **that track's own analysis**. The analysis of the joined file has only one tempo, and it is wrong for one of the parts.
 

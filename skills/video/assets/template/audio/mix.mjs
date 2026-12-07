@@ -14,6 +14,8 @@ import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
 const m = JSON.parse(readFileSync(path.join(root, "audio", "mix.json"), "utf8"));
+// never mix without the music by accident: use audio/music.wav when mix.json names no music
+if (!m.music && existsSync(path.join(root, "audio", "music.wav"))) { m.music = { file: "audio/music.wav", gain: 1.0 }; console.log("mix.json has no music: using audio/music.wav"); }
 const D = m.duration;
 const inputs = [], chains = [], labels = [];
 const add = (file, pre) => {

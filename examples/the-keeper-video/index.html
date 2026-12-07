@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>motion-video: one sentence</title>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js" } }</script>
+<style>
+#gl { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 3; }
+.shot { display: block; width: 100%; height: 100%; object-fit: cover; }
+#p2 { position: absolute; left: 560px; top: 860px; width: 800px; height: 104px; z-index: 22; display: flex; align-items: center; padding: 0 40px; font-size: 38px; font-weight: 500; }
+#p2 .send { position: absolute; right: 20px; top: 20px; width: 64px; height: 64px; border-radius: 50%; background: var(--accent); }
+@font-face { font-family: "Inter"; src: url("node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Mono"; src: url("node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; }
+:root { --bg: #050608; --text: #f2f3f5; --muted: #8b8f98; --accent: #f2b35b; --panel: #101114; --line: rgba(255,255,255,.12); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+body { font-family: "Inter", sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+#stage { position: absolute; inset: 0; overflow: hidden; }
+#fx-bg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+#fx-bokeh { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.layer { position: absolute; inset: 0; display: none; z-index: 2; }
+.persp { position: absolute; inset: 0; perspective: 1400px; perspective-origin: 50% 50%; }
+#world { position: absolute; left: 960px; top: 540px; width: 0; height: 0; transform-style: preserve-3d; }
+.obj { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+#fx-vignette { position: absolute; inset: 0; z-index: 50; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(0,0,0,.85) 100%); }
+#fx-grain { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 51; mix-blend-mode: overlay; pointer-events: none; image-rendering: pixelated; }
+#fx-flash { position: absolute; inset: 0; z-index: 52; background: #fff3df; opacity: 0; pointer-events: none; }
+#fx-fade { position: absolute; inset: 0; z-index: 53; background: #000; pointer-events: none; }
+.kt { position: absolute; font-weight: 650; letter-spacing: -0.035em; line-height: 1.06; visibility: hidden; z-index: 20; }
+.kt .ln { display: block; } .kt .wd { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.kt .wd > span { display: inline-block; } .kt .acc > span { color: var(--accent); }
+.lbl { font-family: "Mono", monospace; font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.card { border-radius: 18px; background: var(--panel); border: 1.5px solid var(--line); overflow: hidden; box-shadow: 0 50px 120px rgba(0,0,0,.6); }
+.caret { display: inline-block; width: 3px; height: 1.05em; background: var(--accent); vertical-align: text-bottom; margin-left: 3px; }
+.film { display: block; }
+.pill { font-family: "Mono", monospace; font-size: 26px; padding: 18px 28px; border-radius: 12px; background: #131416; border: 1.5px solid #23252a; color: #e8ebf0; white-space: nowrap; }
+.pill b { color: var(--accent); font-weight: 500; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="fx-bg" width="10" height="10"></canvas><canvas id="fx-bokeh" width="10" height="10"></canvas>
+  <svg width="0" height="0" style="position:absolute"><defs id="fx-defs"></defs></svg>
+
+  <section class="layer" id="L-world">
+    <div class="persp"><div id="world"></div></div>
+    <div id="H1" class="kt" style="left:140px;top:905px;font-size:64px"></div>
+    <div id="H2" class="kt" style="left:140px;top:905px;font-size:64px"></div>
+    <div id="H3" class="kt" style="left:140px;top:905px;font-size:64px"></div>
+    <div id="p2" class="card"><span id="p2text"></span><div class="send"></div></div>
+  </section>
+
+  <section class="layer" id="L-3d">
+    <canvas id="gl" width="1920" height="1080"></canvas>
+    <div id="H5" class="kt" style="left:140px;top:905px;font-size:64px"></div>
+    <div id="H4" class="kt" style="left:0;right:0;top:500px;text-align:center;font-size:84px"></div>
+  </section>
+
+  <section class="layer" id="L-end">
+    <div id="markFrame" style="position:absolute;left:776px;top:250px;width:368px;height:207px;box-shadow:inset 0 0 0 11px #f4f5f7;border-radius:3px"></div>
+    <div id="markBar" style="position:absolute;left:806px;top:417px;width:140px;height:9px;border-radius:2px;background:var(--accent)"></div>
+    <div id="wordmark" style="position:absolute;left:0;right:0;top:530px;text-align:center;font-size:110px;font-weight:650;letter-spacing:-.05em;line-height:1">motion<span style="color:var(--muted)">-</span>video</div>
+    <div id="ktEnd" class="kt" style="left:0;right:0;top:672px;text-align:center;font-size:44px;font-weight:500;letter-spacing:-.02em"></div>
+    <div style="position:absolute;left:0;right:0;top:790px;display:flex;justify-content:center"><div class="pill" id="pill"><b>npx</b> <span id="cmd"></span></div></div>
+  </section>
+
+  <canvas id="fx-grain" width="10" height="10"></canvas>
+  <div id="fx-vignette"></div>
+  <div id="fx-flash"></div>
+  <div id="fx-fade"></div>
+</div>
+<script src="engine.js"></script>
+<script type="module" src="timeline.js"></script>
+</body>
+</html>

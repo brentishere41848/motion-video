@@ -1,0 +1,50 @@
+{
+ "duration": 44,
+ "cues": [
+  {
+   "t": 1.93,
+   "type": "tick",
+   "gain": 0.22
+  },
+  {
+   "t": 2,
+   "type": "whoosh",
+   "gain": 0.14,
+   "dur": 1.2
+  },
+  {
+   "t": 10.25,
+   "type": "whoosh",
+   "gain": 0.14,
+   "dur": 1.2
+  },
+  {
+   "t": 14.65,
+   "type": "whoosh",
+   "gain": 0.14,
+   "dur": 1.4
+  },
+  {
+   "t": 21.23,
+   "type": "tick",
+   "gain": 0.22
+  },
+  {
+   "t": 21.3,
+   "type": "whoosh",
+   "gain": 0.14,
+   "dur": 1.4
+  },
+  {
+   "t": 33.11,
+   "type": "shimmer",
+   "gain": 0.2,
+   "dur": 2
+  },
+  {
+   "t": 36.8,
+   "type": "tick",
+   "gain": 0.12
+  }
+ ]
+}

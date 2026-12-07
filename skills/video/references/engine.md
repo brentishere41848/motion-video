@@ -91,3 +91,11 @@ setR($("#F"), r);   // sets left/top/width/height/border-radius
 
 ## Fonts in canvas textures
 `ready()` loads every `@font-face` explicitly before rendering. If you draw text onto a canvas (three.js textures, thumbnails), draw it after `ready()` (or after `Promise.all([...document.fonts].map((f) => f.load()))`). Otherwise hidden layers have not triggered the font yet, and the canvas silently falls back to a serif font.
+
+## Real footage inside a video
+Extract the shots as JPEG frame sequences (`ffmpeg ... -vf fps=30 film/s1/%04d.jpg`) and set an `<img>` source from `t`. Return a promise from `window.render` that waits for `img.decode()`; `render.mjs` awaits it, so every frame is in the screenshot. See `examples/the-keeper-video/`.
+
+## Music checks
+- `node audio/analyze.mjs file --bpm=120` gives the analyser a tempo hint when a short excerpt is read at a double or 1.5x tempo.
+- `node render.mjs sync` accepts a cue that sits on a measured hit (within 40 ms), even when the beat grid drifts: the hit is what you hear.
+- `audio/mix.json` must name the music and have a `duration` as long as the video. `mix.mjs` adds `audio/music.wav` when no music is named, and `render.mjs` warns when the mix is shorter than the video.

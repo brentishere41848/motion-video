@@ -17,8 +17,8 @@ Two styles: **modern** (default for products and tools: a locked camera, one ele
 | Example | Command | What it shows |
 |---|---|---|
 | [`examples/plugin-trailer/`](examples/plugin-trailer/) | `/trailer` | A 43 s launch trailer in the modern style: one element morphs on every bar into the logo |
-| [`examples/three-commands-video/`](examples/three-commands-video/) | `/video` | A 22 s promo, with the render (`three-commands.mp4`) |
-| [`examples/tears-of-steel-edit/`](examples/tears-of-steel-edit/) | `/edit` | A 46 s story edit of the open film "Tears of Steel" with its real voices and word-by-word subtitles, with the render |
+| [`examples/the-keeper-video/`](examples/the-keeper-video/) | `/video` | A 44 s cinematic 3D video: a real short film about a lighthouse keeper made from real clips, and halfway "Make it 3D." turns it into a three.js scene. With the render |
+| [`examples/tears-of-steel-edit/`](examples/tears-of-steel-edit/) | `/edit` | A 51 s story edit of the open film "Tears of Steel", built on the shape of the music, with its real voices and word-by-word subtitles. With the render |
 
 ## Install
 

@@ -1,0 +1,5 @@
+{
+  "duration": 44,
+  "music": { "file": "audio/music.wav", "gain": 1.0, "fadeIn": 0.3, "fadeOut": 2.5 },
+  "sfx": { "file": "audio/sfx.wav", "gain": 0.5 }
+}

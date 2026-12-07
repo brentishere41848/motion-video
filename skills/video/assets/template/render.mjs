@@ -13,7 +13,7 @@
 //   Uses the GPU by default; set RENDER_GPU=0 to force software rendering.
 import { createServer } from "node:http";
 import { createReadStream, existsSync, mkdirSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { spawn } from "node:child_process";
+import { spawnSync, spawn } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
 
@@ -64,6 +64,9 @@ async function mux(silent, out, from, to) {
   if (alpha) { await run("ffmpeg", ["-v", "error", "-y", "-i", silent, "-c", "copy", out]); rmSync(silent, { force: true }); return; }
   const mix = path.join(here, "audio", "mix.wav");
   if (existsSync(mix)) {
+    const dur = (f) => Number(spawnSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], { encoding: "utf8" }).stdout);
+    const need = (to ? Number(to) : dur(silent) + from) - from, have = dur(mix) - from;
+    if (have < need - 0.3) console.log(`WARNING: audio/mix.wav is ${have.toFixed(1)} s but the video is ${need.toFixed(1)} s, so the video is cut short. Set "duration" in audio/mix.json and run node audio/mix.mjs again.`);
     await run("ffmpeg", ["-v", "error", "-y", "-i", silent, "-ss", String(from), ...(to ? ["-t", String(Number(to) - from)] : []), "-i", mix,
       "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k", "-shortest", "-movflags", "+faststart", out]);
   } else {
@@ -135,7 +138,8 @@ try {
       const b = near(beats, c.t), off = (c.t - b) * 1000, onBar = Math.abs(near(bars, c.t) - c.t) < 0.04;
       const h = hits.filter((x) => Math.abs(x.t - c.t) < 0.12).sort((x, y) => y.strength - x.strength)[0];
       const silent = a.musicEnd && c.t > a.musicEnd + 0.2;
-      const ok = Math.abs(off) <= 40 || silent || c.t <= 0.05;
+      const onHit = hits.some((x) => Math.abs(x.t - c.t) <= 0.04); // a measured hit is what you hear: a cue on it is on time even if the beat grid drifts
+      const ok = Math.abs(off) <= 40 || onHit || silent || c.t <= 0.05;
       if (!ok) bad++;
       console.log(`${c.name.padEnd(22)} ${c.t.toFixed(2).padStart(7)}  ${b.toFixed(2).padStart(9)}    ${(off >= 0 ? "+" : "") + off.toFixed(0).padStart(4)} ms   ${onBar ? "bar" : "   "}        ${h ? `x${h.strength}` : ""}${silent ? "   (after the music: free)" : ok ? "" : "   <- OFF THE BEAT"}`);
     }

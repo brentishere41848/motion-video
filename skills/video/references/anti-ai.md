@@ -45,6 +45,8 @@ Most rejected versions were not bad technique. They were a wrong guess about tas
 | **A text-to-speech voice ("not the AI voice, a voice from a film")** | A real voice: dialogue split from the footage with Demucs, or a recording by the user. Text-to-speech only when the user asks for it |
 | **Silence, then the next track starting cold** | The next track rises in under the bridge (for example a text card), so that its entrance lands on the first shot of the next part |
 | **Music that stops "somewhere" at the dramatic moment** | Pick the excerpt so that its peak or phrase boundary lands exactly on the moment, then cut it hard (12 ms) |
+| **"There is no music"** (the mix held only the sound effects) | `audio/mix.json` names the music and lasts as long as the video. Check the preview for an audio stream before sending it |
+| **"It does not fit the sound"**: a story over loud music, or a climax where the music is flat | Choose the excerpt by its energy shape (print the energy per 2 s): quiet for the story, a rise for the build, the outburst for the climax. Put every scene change on a hit you can hear |
 | Music too loud or too soft | Two passes to about −14 LUFS, peaks ≤ −1 dBTP; music ducked under voices |
 
 ## 3. Edits (footage cut to music)
