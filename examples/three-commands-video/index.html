@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>motion-video: three commands</title>
+<style>
+@font-face { font-family: "Inter"; src: url("node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Mono"; src: url("node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; }
+:root { --text: #f2f3f5; --muted: #8b8f98; --accent: #f2b35b; --line: rgba(255,255,255,.12); --panel: #111214; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0a0a0b; }
+body { font-family: "Inter", sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+#stage { position: absolute; inset: 0; overflow: hidden; background: #0a0a0b; }
+#dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 32px 32px; background-position: 16px 16px; }
+#fx-bg, #fx-bokeh, #fx-grain, #fx-vignette { display: none; }
+#fx-flash { position: absolute; inset: 0; z-index: 52; background: #fff; opacity: 0; }
+#fx-fade { position: absolute; inset: 0; z-index: 53; background: #000; }
+.layer { position: absolute; inset: 0; display: none; }
+.box { position: absolute; border-radius: 20px; background: var(--panel); border: 1.5px solid var(--line); overflow: hidden; }
+.kt { position: absolute; font-weight: 650; letter-spacing: -0.035em; line-height: 1.04; visibility: hidden; }
+.kt .ln { display: block; } .kt .wd { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.kt .wd > span { display: inline-block; } .kt .acc > span { color: var(--accent); }
+.lbl { font-family: "Mono", monospace; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.cmd { position: absolute; font-family: "Mono", monospace; font-size: 30px; color: var(--accent); letter-spacing: .02em; }
+.caret { display: inline-block; width: 3px; height: 1.05em; background: var(--accent); vertical-align: text-bottom; margin-left: 3px; }
+.content { position: absolute; inset: 0; }
+.clip { position: absolute; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--line); }
+.clip .sky { position: absolute; inset: 0; }
+.clip .hill { position: absolute; left: -20%; right: -20%; height: 46%; bottom: -8%; border-radius: 50% 50% 0 0; }
+.pill { font-family: "Mono", monospace; font-size: 26px; padding: 18px 28px; border-radius: 12px; background: #131416; border: 1.5px solid #23252a; color: #e8ebf0; white-space: nowrap; }
+.pill b { color: var(--accent); font-weight: 500; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="dots"></div>
+  <svg width="0" height="0" style="position:absolute"><defs id="fx-defs"></defs></svg>
+  <canvas id="fx-bg" width="10" height="10"></canvas><canvas id="fx-bokeh" width="10" height="10"></canvas>
+
+  <section class="layer" id="L-main">
+    <!-- the one element: input -> trailer frame -> promo card -> first clip of a timeline -> the playhead of the logo -->
+    <div class="box" id="F">
+      <div id="Ftext" style="position:absolute;left:40px;top:0;bottom:0;display:flex;align-items:center;font-family:Mono,monospace;font-size:32px;white-space:nowrap"></div>
+      <!-- A: a trailer (a logo draws, the date stamps in) -->
+      <div class="content" id="cA">
+        <svg style="position:absolute;left:50%;top:120px;margin-left:-70px" width="140" height="140" viewBox="0 0 110 110"><circle id="larc" cx="55" cy="55" r="38" fill="none" stroke="#f2f3f5" stroke-width="11" stroke-linecap="round" pathLength="1" transform="rotate(-90 55 55)"/><circle id="ldot" cx="55" cy="55" r="10" fill="var(--accent)"/></svg>
+        <div id="lname" style="position:absolute;left:0;right:0;top:280px;text-align:center;font-size:64px;font-weight:700;letter-spacing:-.04em">Lumen</div>
+        <div id="ldate" class="lbl" style="position:absolute;left:0;right:0;top:372px;text-align:center;font-size:17px;letter-spacing:.4em;color:#d9dbe0">March 3 · lumen.app</div>
+      </div>
+      <!-- B: a promo (a headline types, a chart grows) -->
+      <div class="content" id="cB">
+        <div id="bHead" style="position:absolute;left:44px;top:52px;font-size:50px;font-weight:700;letter-spacing:-.04em;line-height:1.05"></div>
+        <div id="bBars" style="position:absolute;left:44px;right:44px;bottom:48px;height:230px;display:flex;align-items:flex-end;gap:16px"></div>
+      </div>
+    </div>
+    <div id="clips"></div>
+    <svg id="wave" width="1400" height="80" style="position:absolute;left:260px;top:610px;overflow:visible"></svg>
+    <div id="markFrame" style="position:absolute;left:656px;top:209px;width:608px;height:342px;box-shadow:inset 0 0 0 16px #f4f5f7;border-radius:3px;display:none"></div>
+    <div id="K" class="cmd" style="left:0;right:0;top:760px;text-align:center"></div>
+  </section>
+
+  <section class="layer" id="L-end">
+    <div id="wordmark" style="position:absolute;left:0;right:0;top:600px;text-align:center;font-size:104px;font-weight:650;letter-spacing:-.05em;line-height:1">motion<span style="color:var(--muted)">-</span>video</div>
+    <div id="ktEnd" class="kt" style="left:0;right:0;top:735px;text-align:center;font-size:40px;font-weight:500;letter-spacing:-.02em"></div>
+    <div style="position:absolute;left:0;right:0;top:830px;display:flex;justify-content:center"><div class="pill" id="pill"><b>npx</b> <span id="cmd"></span></div></div>
+  </section>
+
+  <canvas id="fx-grain" width="10" height="10"></canvas>
+  <div id="fx-vignette"></div>
+  <div id="fx-flash"></div>
+  <div id="fx-fade"></div>
+</div>
+<script src="engine.js"></script>
+<script type="module" src="timeline.js"></script>
+</body>
+</html>

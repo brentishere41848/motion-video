@@ -1,0 +1,4 @@
+out/
+clips/*
+!clips/README.txt
+audio/music.wav

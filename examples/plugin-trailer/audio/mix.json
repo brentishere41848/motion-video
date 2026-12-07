@@ -1,0 +1,13 @@
+{
+ "duration": 43,
+ "music": {
+  "file": "audio/music.wav",
+  "gain": 1.0,
+  "fadeIn": 0.6,
+  "fadeOut": 1.5
+ },
+ "sfx": {
+  "file": "audio/sfx.wav",
+  "gain": 0.5
+ }
+}

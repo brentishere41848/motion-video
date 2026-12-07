@@ -1,0 +1,19 @@
+{
+  "name": "motion-video",
+  "version": "1.7.0",
+  "description": "Three commands: /trailer, /video and /edit. Fully animated trailers and videos (2D/3D) made in code with real brand assets and live UI, and edits of your own footage cut on the beat. Previews with music before the final render. Never screenshots.",
+  "author": {
+    "name": "Brent"
+  },
+  "keywords": [
+    "animation",
+    "beat-sync",
+    "edit",
+    "ffmpeg",
+    "motion-design",
+    "playwright",
+    "three.js",
+    "trailer",
+    "video"
+  ]
+}

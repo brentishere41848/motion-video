@@ -1,0 +1,324 @@
+{
+  "title": "Tears of Steel: a story edit on 'Born of the Sky' (example)",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "fit": "contain"
+  },
+  "music": {
+    "file": "audio/music.wav",
+    "beatsPerBar": 4
+  },
+  "start": 0,
+  "clips": [
+    {
+      "src": "clips/tos.mov",
+      "in": 25.05,
+      "until": 6,
+      "note": "a4 bridge: Thom and Celia"
+    },
+    {
+      "src": "clips/tos.mov",
+      "in": 42.45,
+      "until": 9,
+      "note": "a6 forty years later"
+    },
+    {
+      "src": "clips/tos.mov",
+      "in": 70.2,
+      "until": 12,
+      "push": [
+        1,
+        1.07
+      ],
+      "note": "a13 Amsterdam in ruins"
+    },
+    {
+      "src": "clips/tos.mov",
+      "in": 85.6,
+      "until": 15,
+      "push": [
+        1,
+        1.05
+      ],
+      "note": "a17 the ship in the scope"
+    },
+    {
+      "src": "clips/tos.mov",
+      "in": 383.2,
+      "until": "hit 0",
+      "ignoreSourceCuts": true,
+      "note": "a81-a85 Celia and Thom"
+    },
+    {
+      "src": "clips/tos.mov",
+      "in": 441.4,
+      "until": 26,
+      "flash": 1,
+      "shake": 14,
+      "note": "a101 explosion"
+    },
+    {
+      "src": "clips/tos.mov",
+      "in": 431.9,
+      "until": 28,
+      "note": "a97 soldier runs"
+    },
+    {
+      "src": "clips/tos.mov",
+      "in": 452,
+      "until": 30,
+      "push": [
+        1,
+        1.05
+      ],
+      "note": "a102 the lab under fire"
+    },
+    {
+      "src": "clips/tos.mov",
+      "in": 492.9,
+      "until": 32,
+      "note": "a116 robots in the church"
+    },
+    {
+      "src": "clips/tos.mov",
+      "in": 485.7,
+      "until": 34,
+      "note": "a113 the hall"
+    },
+    {
+      "src": "clips/tos.mov",
+      "in": 470.2,
+      "until": 36,
+      "note": "a107 impact"
+    },
+    {
+      "src": "clips/tos.mov",
+      "in": 517.95,
+      "until": 39,
+      "note": "a126 Thom"
+    },
+    {
+      "src": "clips/tos.mov",
+      "in": 406.5,
+      "until": 41.23,
+      "note": "a89 Thom: I'm sorry"
+    },
+    {
+      "src": "clips/tos.mov",
+      "in": 64.6,
+      "until": "end",
+      "allowBlack": true,
+      "note": "a12 the film's title"
+    }
+  ],
+  "voice": [
+    {
+      "file": "voice/sep/htdemucs/scene-a/vocals.wav",
+      "from": 5.2,
+      "to": 9.95,
+      "at": 0.15,
+      "gain": 1.7
+    },
+    {
+      "file": "voice/sep/htdemucs/scene-a/vocals.wav",
+      "from": 22.8,
+      "to": 24.95,
+      "at": 6.35,
+      "gain": 1.7
+    },
+    {
+      "file": "voice/sep/htdemucs/scene-b/vocals.wav",
+      "from": 2.95,
+      "to": 12.2,
+      "at": 14.75,
+      "gain": 1.7
+    },
+    {
+      "file": "voice/sep/htdemucs/scene-c/vocals.wav",
+      "from": 3,
+      "to": 6.05,
+      "at": 36.05,
+      "gain": 1.7
+    },
+    {
+      "file": "voice/sep/htdemucs/scene-b/vocals.wav",
+      "from": 26.8,
+      "to": 28.05,
+      "at": 39.3,
+      "gain": 1.7
+    }
+  ],
+  "duck": 0.5,
+  "words": [
+    {
+      "text": "We",
+      "at": 0.23
+    },
+    {
+      "text": "have",
+      "at": 0.41
+    },
+    {
+      "text": "to",
+      "at": 0.59
+    },
+    {
+      "text": "follow",
+      "at": 0.77
+    },
+    {
+      "text": "our",
+      "at": 1.01
+    },
+    {
+      "text": "passions.",
+      "at": 1.27
+    },
+    {
+      "text": "I",
+      "at": 3.31
+    },
+    {
+      "text": "just",
+      "at": 3.43
+    },
+    {
+      "text": "want",
+      "at": 3.53
+    },
+    {
+      "text": "to be",
+      "at": 3.69
+    },
+    {
+      "text": "awesome",
+      "at": 3.93
+    },
+    {
+      "text": "in space.",
+      "at": 4.39
+    },
+    {
+      "text": "Whatever,",
+      "at": 6.43
+    },
+    {
+      "text": "Thom.",
+      "at": 6.75
+    },
+    {
+      "text": "We're",
+      "at": 7.21
+    },
+    {
+      "text": "done.",
+      "at": 8.07
+    },
+    {
+      "text": "You",
+      "at": 15
+    },
+    {
+      "text": "broke",
+      "at": 15.52
+    },
+    {
+      "text": "my",
+      "at": 15.92
+    },
+    {
+      "text": "heart.",
+      "at": 16.26
+    },
+    {
+      "text": "I know.",
+      "at": 17.76
+    },
+    {
+      "text": "You",
+      "at": 18.9
+    },
+    {
+      "text": "forgot",
+      "at": 19.1
+    },
+    {
+      "text": "me",
+      "at": 19.48
+    },
+    {
+      "text": "on",
+      "at": 19.84
+    },
+    {
+      "text": "Earth.",
+      "at": 20.08
+    },
+    {
+      "text": "I know.",
+      "at": 21.1
+    },
+    {
+      "text": "I",
+      "at": 22.14
+    },
+    {
+      "text": "should",
+      "at": 22.44
+    },
+    {
+      "text": "just",
+      "at": 22.72
+    },
+    {
+      "text": "crush",
+      "at": 23.14
+    },
+    {
+      "text": "you.",
+      "at": 23.52
+    },
+    {
+      "text": "The",
+      "at": 36.95
+    },
+    {
+      "text": "world's",
+      "at": 37.35
+    },
+    {
+      "text": "changed,",
+      "at": 37.71
+    },
+    {
+      "text": "Celia.",
+      "at": 38.23
+    },
+    {
+      "text": "I'm",
+      "at": 39.33
+    },
+    {
+      "text": "sorry.",
+      "at": 39.72
+    }
+  ],
+  "wordStyle": {
+    "size": 0.075,
+    "alpha": 0.93,
+    "hold": 0.9,
+    "y": 0.8
+  },
+  "grade": {
+    "look": "teal-orange",
+    "contrast": 1.06,
+    "saturation": 1.04,
+    "grain": 3,
+    "vignette": 0.6
+  },
+  "end": {
+    "fadeOutBeats": 4
+  }
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>trailer</title>
+<!-- three.js (only needed for real 3D layers) via importmap; render.mjs serves the project folder over http -->
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js" } }</script>
+<style>
+/* ===== Brand: replace with the REAL fonts (woff2 from the repo/site) and exact colours ===== */
+@font-face { font-family: "Display"; src: url("node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Mono"; src: url("node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; }
+:root {
+  --bg: #04060a;
+  --text: #eef1f7;
+  --muted: #8b93a7;
+  --accent: #6d8bff;   /* one brand accent, use sparingly */
+  --panel: #12151c;
+  --line: rgba(255,255,255,.08);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+body { font-family: "Display", "Segoe UI", sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+.mono { font-family: "Mono", monospace; }
+
+/* ===== fixed engine layers ===== */
+#stage { position: absolute; inset: 0; overflow: hidden; }
+#fx-bg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+#fx-bokeh { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.layer { position: absolute; inset: 0; display: none; z-index: 2; }
+.persp { position: absolute; inset: 0; perspective: 2400px; perspective-origin: 50% 50%; }
+#fx-vignette { position: absolute; inset: 0; z-index: 50; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 52%, rgba(0,0,0,.85) 100%); }
+#fx-grain { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 51; mix-blend-mode: overlay; pointer-events: none; image-rendering: pixelated; }
+#fx-flash { position: absolute; inset: 0; z-index: 52; background: #dfe6ff; opacity: 0; pointer-events: none; }
+#fx-fade { position: absolute; inset: 0; z-index: 53; background: #000; pointer-events: none; }
+
+/* ===== kinetic type ===== */
+.kt { position: absolute; font-weight: 600; letter-spacing: -0.025em; line-height: 1.12; visibility: hidden; }
+.kt .ln { display: block; }
+.kt .wd { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.kt .wd > span { display: inline-block; will-change: transform; }
+.kt .acc > span { color: var(--accent); }
+.kt .dim > span { color: var(--muted); }
+.kicker { font-family: "Mono", monospace; font-size: 18px; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); }
+
+/* ===== example UI (fictional notes app "Lumen"): replace with the REAL product UI ===== */
+.win { position: absolute; width: 1280px; height: 780px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line);
+  box-shadow: 0 60px 140px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.03) inset; overflow: hidden; display: flex; }
+.win .side { width: 300px; background: #0e1117; border-right: 1px solid var(--line); padding: 22px 16px; }
+.win .side h4 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #5d6578; margin: 18px 10px 10px; font-weight: 600; }
+.win .note { padding: 11px 12px; border-radius: 8px; font-size: 15px; color: #aeb6c8; margin-bottom: 2px; }
+.win .note small { display: block; color: #5d6578; font-size: 12.5px; margin-top: 3px; }
+.win .note.on { background: rgba(109,139,255,.14); color: #fff; }
+.win .doc { flex: 1; padding: 64px 90px; }
+.win .doc h1 { font-size: 40px; letter-spacing: -.02em; margin-bottom: 8px; }
+.win .doc .meta { font-size: 14px; color: #5d6578; margin-bottom: 34px; }
+.win .doc p { font-size: 19px; line-height: 1.7; color: #c9cfdb; max-width: 720px; margin-bottom: 18px; }
+.caret { display: inline-block; width: 2px; height: 1.1em; background: var(--accent); vertical-align: text-bottom; margin-left: 1px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg width="0" height="0" style="position:absolute"><defs id="fx-defs"></defs></svg>
+  <canvas id="fx-bg" width="960" height="540"></canvas>
+  <canvas id="fx-bokeh" width="1920" height="1080"></canvas>
+
+  <!-- 1. cold open -->
+  <section class="layer" id="L-open">
+    <div id="cursor" style="position:absolute;left:957px;top:470px;width:6px;height:64px;background:#fff;border-radius:2px"></div>
+    <div id="ktOpen" style="left:0;right:0;top:590px;text-align:center;font-size:44px;font-weight:500"></div>
+  </section>
+
+  <!-- 2. product UI in perspective -->
+  <section class="layer" id="L-app">
+    <div class="persp"><div id="appCam" style="position:absolute;left:0;top:0;width:1920px;height:1080px;transform-style:preserve-3d">
+      <div class="win" id="win" style="left:320px;top:150px">
+        <div class="side">
+          <div style="display:flex;align-items:center;gap:10px;margin:0 10px 6px"><div style="width:22px;height:22px;border-radius:6px;background:var(--accent)"></div><b style="font-size:17px">Lumen</b></div>
+          <h4>Notes</h4>
+          <div class="note on">Trip to Lisbon<small>Edited just now</small></div>
+          <div class="note">Book club, March<small>Yesterday</small></div>
+          <div class="note">Kitchen renovation<small>Mon</small></div>
+          <div class="note">Gift ideas<small>Sep 28</small></div>
+          <div class="note">Running plan<small>Sep 12</small></div>
+        </div>
+        <div class="doc">
+          <h1>Trip to Lisbon</h1>
+          <div class="meta">Shared with Ana and Joost · 3 min read</div>
+          <p id="typed"></p>
+          <p style="color:#7d8597">Day 2: Sintra by the early train. Pastéis at Belém on the way back.</p>
+        </div>
+      </div>
+    </div></div>
+    <div style="position:absolute;left:120px;bottom:120px">
+      <div class="kicker" id="kick2" style="margin-bottom:18px">01 · Write</div>
+      <div id="kt2" style="position:relative;font-size:64px"></div>
+    </div>
+  </section>
+
+  <!-- 3. real 3D (three.js) -->
+  <section class="layer" id="L-3d"><canvas id="gl" width="1920" height="1080" style="position:absolute;inset:0"></canvas>
+    <div id="kt3" style="left:0;right:0;top:470px;text-align:center;font-size:72px"></div>
+  </section>
+
+  <!-- 4. logo + end card -->
+  <section class="layer" id="L-end">
+    <svg id="logo" viewBox="0 0 200 200" style="position:absolute;left:880px;top:330px;width:160px;height:160px;overflow:visible">
+      <circle class="lp" cx="100" cy="100" r="78" fill="none" stroke="var(--accent)" stroke-width="16" stroke-linecap="round" pathLength="1" />
+      <circle class="lp2" cx="100" cy="100" r="22" fill="#fff" />
+    </svg>
+    <div id="ktName" style="left:0;right:0;top:530px;text-align:center;font-size:96px;font-weight:700;letter-spacing:-.04em"></div>
+    <div id="ktDate" class="mono" style="left:0;right:0;top:690px;text-align:center;font-size:24px;letter-spacing:.3em;color:var(--muted);font-weight:500"></div>
+  </section>
+
+  <canvas id="fx-grain" width="480" height="270"></canvas>
+  <div id="fx-vignette"></div>
+  <div id="fx-flash"></div>
+  <div id="fx-fade"></div>
+</div>
+<script src="engine.js"></script>
+<script type="module" src="timeline.js"></script>
+</body>
+</html>

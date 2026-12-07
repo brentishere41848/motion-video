@@ -1,0 +1,16 @@
+{
+  "title": "Example edit (replace everything)",
+  "format": { "width": 1920, "height": 1080, "fps": "auto", "fit": "cover" },
+  "music": { "file": "audio/music.wav", "beatsPerBar": 4 },
+  "start": "bar 0",
+  "clips": [
+    { "src": "clips/a.mp4", "in": 0.0, "bars": 1 },
+    { "src": "clips/b.mp4", "in": 1.2, "beats": 2 },
+    { "src": "clips/c.mp4", "in": 0.5, "beats": 2, "transition": { "type": "fade", "beats": 0.5 } },
+    { "src": "clips/a.mp4", "in": 4.0, "beats": 4, "speed": 0.5 },
+    { "src": "clips/d.png", "until": "bar 4", "zoom": 1.05, "transition": "dip" }
+  ],
+  "grade": { "contrast": 1.04, "saturation": 0.96 },
+  "end": { "fadeOutBeats": 2 },
+  "overlay": null
+}

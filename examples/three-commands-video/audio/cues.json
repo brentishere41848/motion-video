@@ -1,0 +1,11 @@
+{
+ "duration": 22.1,
+ "cues": [
+  { "t": 1.45, "type": "tick", "gain": 0.2 },
+  { "t": 2.11, "type": "whoosh", "gain": 0.14, "dur": 0.6 },
+  { "t": 5.12, "type": "whoosh", "gain": 0.14, "dur": 0.6 },
+  { "t": 8.12, "type": "whoosh", "gain": 0.14, "dur": 0.6 },
+  { "t": 12.53, "type": "shimmer", "gain": 0.18, "dur": 1.6 },
+  { "t": 15.4, "type": "tick", "gain": 0.15 }
+ ]
+}
