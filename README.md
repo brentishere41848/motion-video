@@ -1,10 +1,10 @@
-# motion-video
+# humancut
 
 **Videos, trailers and edits made by your AI agent that do not look AI-made.**
 
-![A trailer, a cinematic 3D video and a story edit, all made with motion-video](docs/media/banner.jpg)
+![A trailer, a cinematic 3D video and a story edit, all made with humancut](docs/media/banner.jpg)
 
-motion-video gives Claude Code (and other agents that support skills) three commands:
+humancut gives Claude Code (and other agents that support skills) three commands:
 
 | Command | What it makes | Made from |
 |---|---|---|
@@ -20,27 +20,27 @@ Click a picture to watch the render.
 
 | Trailer | Video | Edit |
 |---|---|---|
-| [![The motion-video launch trailer](docs/media/trailer.jpg)](examples/plugin-trailer/plugin-trailer.mp4) | [![The Keeper: a short film that becomes 3D](docs/media/keeper-3d.jpg)](examples/the-keeper-video/the-keeper.mp4) | [![A story edit of Tears of Steel](docs/media/edit.jpg)](examples/tears-of-steel-edit/tears-of-steel-edit-720p.mp4) |
+| [![The plugin launch trailer](docs/media/trailer.jpg)](examples/plugin-trailer/plugin-trailer.mp4) | [![The Keeper: a short film that becomes 3D](docs/media/keeper-3d.jpg)](examples/the-keeper-video/the-keeper.mp4) | [![A story edit of Tears of Steel](docs/media/edit.jpg)](examples/tears-of-steel-edit/tears-of-steel-edit-720p.mp4) |
 | **[Plugin trailer](examples/plugin-trailer/)** (43 s, modern). One element changes shape on every bar: a prompt becomes a frame, a storyboard, a timeline, a live app, a progress bar and finally the logo. | **[The Keeper](examples/the-keeper-video/)** (44 s, cinematic 3D). "A short film about a lighthouse keeper." becomes a storyboard of real shots, a timeline and a finished film. Halfway, "Make it 3D." opens the last shot into a three.js scene. | **[Tears of Steel](examples/tears-of-steel-edit/)** (51 s). The story plays over quiet strings, the battle lands where the orchestra breaks loose, and every line is the real dialogue, lip-synced, with big word-by-word subtitles. |
 
-Each example folder holds the full source and a README with the steps to rebuild it.
+Each example folder holds the full source and a README with the steps to rebuild it. The renders were made before the rename, so they still show the old name, motion-video.
 
 ## Install
 
 With the [skills](https://skills.sh) CLI (works with Claude Code and other agents):
 
 ```bash
-npx skills add brentishere41848/motion-video
+npx skills add brentishere41848/humancut
 ```
 
 Or as a Claude Code plugin:
 
 ```
-/plugin marketplace add brentishere41848/motion-video
-/plugin install motion-video@motion-video
+/plugin marketplace add brentishere41848/humancut
+/plugin install humancut@humancut
 ```
 
-Update with `/plugin marketplace update motion-video` (plugin) or `npx skills update` (skills CLI).
+Update with `/plugin marketplace update humancut` (plugin) or `npx skills update` (skills CLI).
 
 ### Requirements
 
@@ -68,7 +68,7 @@ Or type the command:
 
 > /edit a story edit of these three scenes, with the real voices and big subtitles
 
-With the Claude Code plugin, the full names `/motion-video:trailer`, `/motion-video:video` and `/motion-video:edit` always work.
+With the Claude Code plugin, the full names `/humancut:trailer`, `/humancut:video` and `/humancut:edit` always work.
 
 ## How a project goes
 
