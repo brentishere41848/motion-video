@@ -1,7 +1,7 @@
 {
-  "name": "humancut",
-  "version": "2.0.0",
-  "description": "Three commands: /humancut-trailer, /humancut-video and /humancut-edit. Fully animated trailers and videos (2D/3D) made in code with real brand assets and live UI, and edits of your own footage cut on the beat. Previews with music before the final render. Never screenshots.",
+  "name": "motion-video",
+  "version": "3.0.0",
+  "description": "Three commands: /motion-trailer, /motion-video and /motion-edit. Fully animated trailers and videos (2D/3D) made in code with real brand assets and live UI, and edits of your own footage cut on the beat. Previews with music before the final render. Never screenshots.",
   "author": {
     "name": "Brent"
   },

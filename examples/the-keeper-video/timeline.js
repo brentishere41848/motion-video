@@ -1,4 +1,4 @@
-/* motion-video: "The Keeper" (44 s, cinematic 3D). An example for the humancut-video skill.
+/* motion-video: "The Keeper" (44 s, cinematic 3D). An example for the motion-video skill.
    The camera flies through one space, and every move starts on a hit you can hear in the music:
    "A short film about a lighthouse keeper." is sent (1.93) -> a storyboard of six real shots ->
    the timeline (10.2) -> the cut film on a big screen (14.6; the storm on 16.23) ->

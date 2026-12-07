@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Creates a new edit project (real footage cut on the beat).
 //   node new-edit.mjs <target-folder> [clips-folder]
-// Copies the edit template and the music analyser from the humancut-video skill. If a clips folder is given,
+// Copies the edit template and the music analyser from the motion-video skill. If a clips folder is given,
 // its video and image files are copied into clips/ (the originals are never changed).
 import { cpSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import path from "node:path";
@@ -12,7 +12,7 @@ if (!target) { console.error("Usage: node new-edit.mjs <target-folder> [clips-fo
 const dest = path.resolve(target);
 if (existsSync(dest) && readdirSync(dest).length > 0) { console.error(`Folder already exists and is not empty: ${dest}`); process.exit(1); }
 cpSync(path.resolve(here, "..", "assets", "template"), dest, { recursive: true });
-cpSync(path.resolve(here, "..", "..", "humancut-video", "assets", "template", "audio", "analyze.mjs"), path.join(dest, "audio", "analyze.mjs"));
+cpSync(path.resolve(here, "..", "..", "motion-video", "assets", "template", "audio", "analyze.mjs"), path.join(dest, "audio", "analyze.mjs"));
 mkdirSync(path.join(dest, "out"), { recursive: true });
 let n = 0;
 if (clipsFrom) {

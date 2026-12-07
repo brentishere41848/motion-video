@@ -1,13 +1,13 @@
 ---
-name: humancut-edit
-description: 'Edits footage into a finished edit cut on the beat of real music, as an MP4. The footage can be the user''s own clips, or (for private use) trailers and scenes found online. Every cut lands on a measured beat, bar or hit. It can add real voice lines split from the footage with word-by-word subtitles, slow motion, velocity ramps, flashes, a colour look, a letterbox, transitions between parts, and animated brand parts made with the humancut-video skill. Use this skill whenever someone wants an edit rather than an animation: a fan edit, a montage, a highlight reel, a beat or velocity edit, a music-video cut, a recap, a story edit with voices, a TikTok, Reels or Shorts edit, even if they only say "edit these clips", "make an edit of this film", "cut this to the music" or "maak een edit". For videos animated entirely in code use the humancut-video skill; for trailers use the humancut-trailer skill.'
+name: motion-edit
+description: 'Edits footage into a finished edit cut on the beat of real music, as an MP4. The footage can be the user''s own clips, or (for private use) trailers and scenes found online. Every cut lands on a measured beat, bar or hit. It can add real voice lines split from the footage with word-by-word subtitles, slow motion, velocity ramps, flashes, a colour look, a letterbox, transitions between parts, and animated brand parts made with the motion-video skill. Use this skill whenever someone wants an edit rather than an animation: a fan edit, a montage, a highlight reel, a beat or velocity edit, a music-video cut, a recap, a story edit with voices, a TikTok, Reels or Shorts edit, even if they only say "edit these clips", "make an edit of this film", "cut this to the music" or "maak een edit". For videos animated entirely in code use the motion-video skill; for trailers use the motion-trailer skill.'
 ---
 
 # Edit: real footage, cut on the beat
 
 The engine is ffmpeg, driven by one file: `edit.json`. Timing never comes from typed seconds. It comes from `audio/analysis.json`: bars, beats and hits measured in the actual music. **Claude cannot hear and cannot watch video.** It sees footage only through sheets and stills, and it hears music only through the analysis. So it must **ask** wherever taste decides, **measure** wherever it can, and **show a preview with sound** before the final render.
 
-Read `../humancut-video/references/anti-ai.md` first. Its "Edits" section lists every edit mistake that has been made before.
+Read `../motion-video/references/anti-ai.md` first. Its "Edits" section lists every edit mistake that has been made before.
 
 ## 1. Ask first, and keep asking
 
@@ -34,7 +34,7 @@ An edit is taste. Guessing costs the user a round. In real sessions, every rebui
 
 ## 2. Project and footage
 ```bash
-node "<plugin-skills-folder>/humancut-edit/scripts/new-edit.mjs" "<target-folder>" "<clips-folder>"
+node "<plugin-skills-folder>/motion-edit/scripts/new-edit.mjs" "<target-folder>" "<clips-folder>"
 cd "<target-folder>"
 node edit.mjs scan            # every clip split into camera shots; out/scan/<clip>-N.jpg = a labelled middle frame per shot
 ```
@@ -126,7 +126,7 @@ And these, which only you can check:
 
 ## 7. A brand or product part inside an edit (for example "and then an edit about our app")
 - Ask what this part should feel like **before building it**, and ask for a reference. "Make an edit about our app" can mean many things. In a real session, three guesses in a row were rejected.
-- If the user says "new" or "not the existing clips", do not reuse existing renders. Build it fresh with the humancut-video skill (`node render.mjs video`), then cut the render like footage.
+- If the user says "new" or "not the existing clips", do not reuse existing renders. Build it fresh with the motion-video skill (`node render.mjs video`), then cut the render like footage.
 - **A single app window where messages arrive is not an edit.** A brand part needs the same language as the rest of the video: the same style (cinematic, voice-led, velocity), several framings, and a story that pays off the first part.
 - Show the brand part alone as a preview first, before putting it into the edit.
 

@@ -1,14 +1,14 @@
 {
-  "name": "humancut",
+  "name": "motion-video",
   "owner": {
     "name": "Brent"
   },
   "plugins": [
     {
-      "name": "humancut",
+      "name": "motion-video",
       "source": "./",
-      "description": "Three commands: /humancut-trailer, /humancut-video and /humancut-edit. Animated trailers and videos made in code, and beat-accurate edits of your own footage.",
-      "version": "2.0.0"
+      "description": "Three commands: /motion-trailer, /motion-video and /motion-edit. Animated trailers and videos made in code, and beat-accurate edits of your own footage.",
+      "version": "3.0.0"
     }
   ],
   "description": "Cinematic videos and trailers, fully animated in code."
