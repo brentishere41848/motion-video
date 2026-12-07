@@ -1,18 +1,18 @@
 ---
-name: trailer
-description: 'Creates a polished preview trailer or teaser (2D, 3D or a mix) that does not look "AI-made": real brand assets, a live rebuilt product UI, purposeful motion with shared-element morphs instead of jumpy cuts, and an edit on one continuous piece of licence-safe music, at 60 fps in 1080p (4K on request). Everything is animated in code: never screenshots. Use this skill whenever someone asks for a trailer, teaser, launch or release video, announcement, "coming soon", game or app trailer, YouTube trailer, sneak peek or hype video, even if they only say "make a trailer for X", "we launch on <date>, make something great" or "maak een trailer". Requires the video skill from the same plugin (engine, scripts and references). For editing the user''s own footage use the edit skill.'
+name: humancut-trailer
+description: 'Creates a polished preview trailer or teaser (2D, 3D or a mix) that does not look "AI-made": real brand assets, a live rebuilt product UI, purposeful motion with shared-element morphs instead of jumpy cuts, and an edit on one continuous piece of licence-safe music, at 60 fps in 1080p (4K on request). Everything is animated in code: never screenshots. Use this skill whenever someone asks for a trailer, teaser, launch or release video, announcement, "coming soon", game or app trailer, YouTube trailer, sneak peek or hype video, even if they only say "make a trailer for X", "we launch on <date>, make something great" or "maak een trailer". Requires the humancut-video skill from the same plugin (engine, scripts and references). For editing the user''s own footage use the humancut-edit skill.'
 ---
 
 # Preview trailer
 
 A trailer sells **a feeling and a promise**. The standard is what a top motion designer would deliver: calm confidence, the real product, the real brand, every change on the bar. Anything that looks "AI" or jumpy is a bug.
 
-This skill uses the engine and workflow of **video** (`../video/` from this folder). Read these first:
-- `../video/SKILL.md`: the six rules and the two styles (modern or cinematic).
-- `../video/references/anti-ai.md`: required; every row is real feedback.
-- `../video/references/story.md`: four proven trailers, including the approved modern reference.
+This skill uses the engine and workflow of **video** (`../humancut-video/` from this folder). Read these first:
+- `../humancut-video/SKILL.md`: the six rules and the two styles (modern or cinematic).
+- `../humancut-video/references/anti-ai.md`: required; every row is real feedback.
+- `../humancut-video/references/story.md`: four proven trailers, including the approved modern reference.
 - `../../examples/plugin-trailer/` (plugin root): the complete approved modern trailer (index.html, timeline.js, storyboard).
-- `brand-and-ui.md`, `engine.md`, `sound.md`, `3d.md` in `../video/references/` as soon as you need them.
+- `brand-and-ui.md`, `engine.md`, `sound.md`, `3d.md` in `../humancut-video/references/` as soon as you need them.
 
 ## Step 1: Intake: ask, do not guess
 Ask everything that is missing in **one message**, with numbered questions. Use the multiple-choice question tool if there is one, with the recommended option first. A wrong guess costs the user a whole round. Ask again after the storyboard, after the first preview, and whenever a part is rejected (with concrete options; after two rejections, ask for a reference).
@@ -49,7 +49,7 @@ Write `STORYBOARD.md` in **bars** (bar | time | element | words) and show it. In
 
 ## Step 5: Build
 ```bash
-node "<plugin-skills-folder>/video/scripts/new-project.mjs" "<target-folder>"
+node "<plugin-skills-folder>/humancut-video/scripts/new-project.mjs" "<target-folder>"
 ```
 Put the target folder outside the git repository. All timing comes from `const M = await loadMusic()` and `const T = cues({ ... M.bar(n) ..., logo: M.hit(0) })`, never typed seconds. For the modern style, copy the structure of `examples/plugin-trailer/` and replace its content: `path()`/`setR()` for the morphing element, live panels drawn from `t`, `ktAnim(..., { blur: 0 })` headlines, `mv()` with `STD`/`EMPH`/`ACC` for every move, and stillness in between.
 
@@ -72,7 +72,7 @@ node render.mjs play                          # or: live player with music at ht
 ```
 Claude cannot hear the music: rely on `sync` and the HUD, and **let the user watch the preview with sound before the final render.** Iterate until `sync` passes and nothing jumps, flashes or moves without reason.
 
-Showing it: send `out/preview.mp4` as a file, start `node render.mjs play` in the background and open its URL in the built-in Browser pane if there is one (otherwise give the link). After any restart, start the player again first. Full steps: `../video/SKILL.md`, step 6.
+Showing it: send `out/preview.mp4` as a file, start `node render.mjs play` in the background and open its URL in the built-in Browser pane if there is one (otherwise give the link). After any restart, start the player again first. Full steps: `../humancut-video/SKILL.md`, step 6.
 
 ## Step 7: Sound, render and delivery
 1. `audio/cues.json`: soft whooshes on morphs (gain about 0.15), ticks for typing, pops for messages, a shimmer on the wordmark. Add the product's real sounds as `extra` in `mix.json`.

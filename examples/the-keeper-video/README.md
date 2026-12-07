@@ -1,6 +1,6 @@
-# Example: "The Keeper" (video skill, 44 s, cinematic 3D)
+# Example: "The Keeper" (humancut-video skill, 44 s, cinematic 3D)
 
-A cinematic video made with `/video`. The camera flies through one 3D space, and every move starts on a hit you can hear in the music:
+A cinematic video made with `/humancut-video`. The camera flies through one 3D space, and every move starts on a hit you can hear in the music:
 
 | Time | What happens |
 |---|---|
@@ -17,7 +17,7 @@ The rendered result (720p) is `the-keeper.mp4`.
 It shows three techniques: real footage inside an animated video (frame sequences driven by `t`, with `window.render` waiting until each frame is decoded), CSS 3D for the space, and three.js for a scene that a flat shot turns into.
 
 To rebuild it:
-1. `node ../../skills/video/scripts/new-project.mjs <folder>`, then copy `index.html`, `timeline.js` and `audio/` into it.
+1. `node ../../skills/humancut-video/scripts/new-project.mjs <folder>`, then copy `index.html`, `timeline.js` and `audio/` into it.
 2. Music: Scott Buckley, "Phoenix", from 263.448 s:
    `ffmpeg -ss 263.448 -t 44 -i Phoenix2026.mp3 -af "afade=t=in:d=0.5,afade=t=out:st=40:d=4,aresample=48000" audio/music.wav`, then `node audio/analyze.mjs audio/music.wav`.
 3. Footage (from archive.org): `Herr_Olsson_und_die_Einsamkeit.webm.720p.webm` and the Point Reyes video. Extract six shots of 3 s into `film/s1` … `film/s6` (start times 17.6 s in the Point Reyes video; 23.0, 44.0, 528.2, 534.2 and 680.0 s in Herr Olsson):

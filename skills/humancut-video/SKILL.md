@@ -1,6 +1,6 @@
 ---
-name: video
-description: 'Creates a polished, fully animated video (2D, 3D or a mix) as an MP4 at 60 fps in 1080p (4K on request), with real brand assets, a faithfully rebuilt live product UI, purposeful motion and an edit cut to real music. Everything is made in code (HTML/CSS/SVG/three.js, rendered frame by frame on the GPU): never screenshots, never stock or AI imagery, and it must not look "AI-made". Use this skill whenever someone wants a video, promo, explainer, product or app demo, social clip (Reels, TikTok, Shorts), launch video, logo animation or motion graphics, even if they only say "make a video about X", "make a 3D video", "animate this" or "maak een filmpje". For trailers and teasers use the trailer skill, which builds on this engine and workflow; for editing the user''s own footage use the edit skill.'
+name: humancut-video
+description: 'Creates a polished, fully animated video (2D, 3D or a mix) as an MP4 at 60 fps in 1080p (4K on request), with real brand assets, a faithfully rebuilt live product UI, purposeful motion and an edit cut to real music. Everything is made in code (HTML/CSS/SVG/three.js, rendered frame by frame on the GPU): never screenshots, never stock or AI imagery, and it must not look "AI-made". Use this skill whenever someone wants a video, promo, explainer, product or app demo, social clip (Reels, TikTok, Shorts), launch video, logo animation or motion graphics, even if they only say "make a video about X", "make a 3D video", "animate this" or "maak een filmpje". For trailers and teasers use the humancut-trailer skill, which builds on this engine and workflow; for editing the user''s own footage use the humancut-edit skill.'
 ---
 
 # Make a video: modern, real, never "AI"
@@ -35,7 +35,7 @@ engine.js      P(), E.*, bezier() with STD/EMPH/ACC presets, mv(), R()/path()/se
                Mood, scene(), flashAt(), setDuration(), setMood(), ready()
 timeline.js    the project (the shipped one is an EXAMPLE to replace)
 render.mjs     sheet | stills | strip | sync | preview | play | video (1080p60; --scale=2 for 4K only on request); --hud;
-               video --alpha = transparent overlay.mov for titles over real footage (used by the edit skill)
+               video --alpha = transparent overlay.mov for titles over real footage (used by the humancut-edit skill)
 audio/         analyze.mjs (beats, bars, phrases, hits, --fit), sfx.mjs (sound design on cues), mix.mjs (two-pass -14 LUFS)
 ```
 The API is in `references/engine.md`.
