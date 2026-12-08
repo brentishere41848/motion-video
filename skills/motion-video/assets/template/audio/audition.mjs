@@ -37,8 +37,10 @@ for (const file of files) {
     // energy over the excerpt, per 2 s, from the full-track analysis (0.5 s steps)
     const e = a.energyPerHalfSecond ?? [];
     const i0 = Math.round((f.start - (a.start ?? 0)) * 2), seg = e.slice(i0, i0 + fit * 2);
-    const max = Math.max(...seg, 1e-9), per2 = [];
-    for (let k = 0; k < seg.length; k += 4) per2.push(Math.max(...seg.slice(k, k + 4)) / max);
+    // mean per 2 s, scaled between the quietest and the loudest 2 s, so the shape (quiet, rise, peak) is visible
+    const mean = [];
+    for (let k = 0; k < seg.length; k += 4) { const w = seg.slice(k, k + 4); mean.push(w.reduce((s, x) => s + x, 0) / w.length); }
+    const lo = Math.min(...mean), hi = Math.max(...mean), per2 = mean.map((m) => (hi - lo > 1e-9 ? (m - lo) / (hi - lo) : 0.5));
     const line = `${n}. ${name}  start ${f.start}s  biggest hit at +${f.logoAt}s  ${f.phraseStart ? "starts on a phrase" : "starts on a bar"}${f.endsInSilence ? ", ends in silence" : ""}  BPM ${a.bpm}\n   energy per 2 s: ${shape(per2)}`;
     list.push(line);
     console.log(line);

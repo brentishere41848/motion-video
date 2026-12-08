@@ -73,7 +73,8 @@ function lint() {
     [/backdrop-filter\s*:\s*blur/, "warn", "frosted-glass cards are a stock AI look; use solid panels like the real product"],
     [/background-clip\s*:\s*text/, "warn", "gradient text is a stock AI look; use one solid accent colour"],
     [/mix-blend-mode\s*:\s*(screen|plus-lighter|color-dodge|lighten)/, "warn", "a light blend mode usually makes a glow"],
-    [/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u, "error", "an emoji: use real icons from the product, or none"],
+    // emoji and pictographs (plain typographic marks like ✓ ✗ • → stay allowed)
+    [/[\u{1F000}-\u{1FAFF}\u{2600}-\u{26FF}\u{2705}\u{2728}\u{274C}\u{2764}\u{2B50}\u{2B55}]/u, "error", "an emoji: use real icons from the product, or none"],
     [/\bMath\.random\(|\bDate\.now\(|requestAnimationFrame|@keyframes|\banimation\s*:|\btransition\s*:/, "error", "non-deterministic or CSS animation: every frame must follow from t"],
     [/\bspring\(/, "warn", "a spring bounce: prefer precise easing (STD, EMPH, expoOut) in the modern style"],
     [/\bflashAt\(/, "warn", "a flash: none in the modern style, at most 0.15 and only on the biggest hit in the cinematic style"],
