@@ -69,7 +69,7 @@ applyCam($("#appCam"), cam, t);   // the element must sit in a .persp parent (pe
 ## Atmosphere (Mood)
 `Mood.base`: the flat background colour (the brand's dark or light background). `light` 0–1 with `from` ("top", "bottom", "left", "right") and `tint` [r,g,b]: one soft **linear** falloff, like light on a wall, never a circle. `grain` 0–0.08 (default 0.04; it also hides banding). `vignette` 0–0.35 (default 0): darkens the edges in straight lines, for the cinematic style only.
 
-Removed in 1.0.5 because they look AI-made: the radial light (`gx`, `gy`, `radius`), `bokeh`, `bokehTint` and `drift`. Setting them prints a warning and draws nothing. `node render.mjs lint` lists them.
+Removed in 3.0.1 because they look AI-made: the radial light (`gx`, `gy`, `radius`), `bokeh`, `bokehTint` and `drift`. Setting them prints a warning and draws nothing. `node render.mjs lint` lists them.
 
 ## Rendering
 - `node render.mjs sheet 16` makes a contact sheet of 16 frames (`stills/sheet.jpg`).

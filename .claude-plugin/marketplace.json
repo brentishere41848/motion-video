@@ -8,7 +8,7 @@
       "name": "motion-video",
       "source": "./",
       "description": "Three commands: /motion-trailer, /motion-video and /motion-edit. Animated trailers and videos made in code, and beat-accurate edits of your own footage.",
-      "version": "1.0.5"
+      "version": "3.0.1"
     }
   ],
   "description": "Cinematic videos and trailers, fully animated in code."

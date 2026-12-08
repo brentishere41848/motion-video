@@ -176,7 +176,7 @@ const dof = (depth, focus = 0, strength = 0.012) => Math.min(24, Math.abs(depth 
 
 /* ---------- atmosphere: background, grain, edge darkening ----------
    Deliberately plain. Glowing orbs, radial "spotlights", bokeh circles and oval vignettes were
-   removed in 1.0.5: users named them as the first thing that makes a video look AI-made.
+   removed in 3.0.1: users named them as the first thing that makes a video look AI-made.
    The background is a flat colour, optionally with ONE soft linear falloff (like light on a wall),
    never a circle. Depth comes from the content: real UI, real footage, type, scale and layering. */
 const Mood = {
