@@ -9,6 +9,25 @@ Allowed:
 
 Not allowed: commercial pop songs, film scores, or anything "downloaded from YouTube". Ask the user for permission before every download (file name, source, size).
 
+Where to look (check the licence of **each track**, record it in `CREDITS.txt`):
+- Scott Buckley (scottbuckley.com.au): cinematic and orchestral, CC BY 4.0.
+- Kevin MacLeod (incompetech.com): many genres, CC BY 4.0.
+- Free Music Archive and ccMixter: electronic, ambient, indie; the licence differs per track (avoid NC for commercial work).
+- Musopen and Wikimedia Commons: public-domain classical recordings.
+- Pixabay Music: its own licence; check the current terms and Content ID claims before a commercial upload.
+
+## Which music fits which video
+The wrong genre is the fastest way to look generic. "Epic orchestral" under a SaaS demo reads like an AI trailer.
+
+| Video | Fits | Avoid |
+|---|---|---|
+| Modern product, tool or SaaS video | minimal electronic, a piano or synth pulse, clean drums, 90–125 BPM, no vocals | epic orchestra, dubstep drops, stock "corporate ukulele" |
+| Cinematic launch, game, consumer brand | cinematic or orchestral with a clear rise and one big hit | constant wall-of-sound from the first second |
+| Social clip (TikTok, Reels, Shorts) | a strong beat from second 1, 100–130 BPM, a change every 4–8 s | a slow intro: viewers scroll away in 2 s |
+| Calm explainer | soft piano, light pulse, room for a voice | anything with vocals |
+
+Always offer **3 candidates** and let the user choose by ear with `node audio/audition.mjs` (it cuts the best-fitting excerpt of each and prints its energy shape). Claude cannot hear: a choice made from the analysis alone is a guess.
+
 Iconic public-domain choices that work as trailer music (check the licence of each recording):
 - Beethoven, Symphony No. 9, finale ("Ode to Joy"): European, triumphant.
 - Holst, *The Planets*: Mars or Jupiter. Copyright status varies by country, so check it.

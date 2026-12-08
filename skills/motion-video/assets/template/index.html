@@ -10,7 +10,7 @@
 @font-face { font-family: "Display"; src: url("node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
 @font-face { font-family: "Mono"; src: url("node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; }
 :root {
-  --bg: #04060a;
+  --bg: #0b0c0e;
   --text: #eef1f7;
   --muted: #8b93a7;
   --accent: #6d8bff;   /* one brand accent, use sparingly */
@@ -25,10 +25,11 @@ body { font-family: "Display", "Segoe UI", sans-serif; color: var(--text); -webk
 /* ===== fixed engine layers ===== */
 #stage { position: absolute; inset: 0; overflow: hidden; }
 #fx-bg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
-#fx-bokeh { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+
 .layer { position: absolute; inset: 0; display: none; z-index: 2; }
 .persp { position: absolute; inset: 0; perspective: 2400px; perspective-origin: 50% 50%; }
-#fx-vignette { position: absolute; inset: 0; z-index: 50; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 52%, rgba(0,0,0,.85) 100%); }
+/* edge darkening in straight lines: an oval radial vignette reads as a "glow circle" */
+#fx-vignette { position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: 0; background: linear-gradient(to right, rgba(0,0,0,.7), transparent 14%, transparent 86%, rgba(0,0,0,.7)), linear-gradient(to bottom, rgba(0,0,0,.6), transparent 16%, transparent 84%, rgba(0,0,0,.6)); }
 #fx-grain { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 51; mix-blend-mode: overlay; pointer-events: none; image-rendering: pixelated; }
 #fx-flash { position: absolute; inset: 0; z-index: 52; background: #dfe6ff; opacity: 0; pointer-events: none; }
 #fx-fade { position: absolute; inset: 0; z-index: 53; background: #000; pointer-events: none; }
@@ -61,7 +62,6 @@ body { font-family: "Display", "Segoe UI", sans-serif; color: var(--text); -webk
 <div id="stage">
   <svg width="0" height="0" style="position:absolute"><defs id="fx-defs"></defs></svg>
   <canvas id="fx-bg" width="960" height="540"></canvas>
-  <canvas id="fx-bokeh" width="1920" height="1080"></canvas>
 
   <!-- 1. cold open -->
   <section class="layer" id="L-open">

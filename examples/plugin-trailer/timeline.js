@@ -9,7 +9,7 @@ const T = cues({ frame: B(1), board: B(2), track: B(3), app: B(5), bar: B(7), c1
 Grid.bpm = 80.05; Grid.offset = 0.025;
 setDuration(T.END, 0.5, 1.6);
 // no flashes: a modern, flat look
-setMood(() => { Mood.light = 0; Mood.bokeh = 0; Mood.grain = 0; Mood.vignette = 0; });
+setMood(() => { Mood.light = 0; Mood.grain = 0; Mood.vignette = 0; });
 
 /* easing (bezier, STD, EMPH, ACC, mv) and morph helpers (R, lerpR, path, setR) come from engine.js */
 
@@ -59,7 +59,7 @@ function drawPanel(i, t, s, rect) {
   if (i === 0) el.querySelectorAll(".kw").forEach((w, k) => { w.style.transform = `translateY(${(1 - mv(s, 0.2 + k * 0.12, 0.6, EMPH)) * 105}%)`; });
   if (i === 2) el.querySelectorAll(".vb").forEach((b, k) => { b.style.height = `${Number(b.dataset.h) * 100 * mv(s, 0.3 + k * 0.08, 0.7, EMPH)}%`; });
   if (i === 3) { el.querySelector(".larc").setAttribute("stroke-dasharray", `${mv(s, 0.2, 0.9, EMPH)} 1`); const d = mv(s, 0.8, 0.5, EMPH); el.querySelector(".ld").style.transform = `scale(${d})`; el.querySelector(".ld").style.transformOrigin = "55px 55px"; el.querySelector(".lname").style.clipPath = `inset(0 ${(1 - mv(s, 0.9, 0.6, EMPH)) * 100}% 0 0)`; }
-  if (i === 4) mwBars.forEach((b, k) => { const h = 8 + Math.abs(Math.sin(t * 2.6 + k * 0.55) * Math.cos(t * 1.1 + k * 0.21)) * 130; b.setAttribute("height", h); b.setAttribute("y", 75 - h / 2); });
+  if (i === 4) mwBars.forEach((b, k) => { const h = 8 + Math.abs(Math.sin(t * 2.6 + k * 0.55) * Math.cos(t * 1.1 + k * 0.21)) * 130; b.setAttribute("height", h); b.setAttribute("y", 75 - h / 2); }); // lint-ok: an audio level meter, driven by t
   if (i === 1) {
     const main = el.querySelector(".main"), H = rect.h, msgs = [...el.querySelectorAll(".msg")];
     const shown = SCRIPT.filter(([a]) => s >= a).length, lastAt = shown ? SCRIPT[shown - 1][0] : 0, e = mv(s, lastAt, 0.5, EMPH);

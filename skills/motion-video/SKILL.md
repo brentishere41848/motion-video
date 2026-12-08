@@ -10,9 +10,10 @@ The bar is a video that looks like a top motion designer made it. These rules co
 1. **Real assets.** The real logo, the real font and the exact colours from the repo or website. Do not recreate what already exists.
 2. **Real, live content.** Rebuild the product UI from its source code, with sample data that sounds like real people. Every screen is **live HTML driven by `t`**: messages arrive, text types, charts grow. Never paste static thumbnails or canvas images onto planes ("pictures in pictures").
 3. **Motion must mean something.** Lock the camera. Move an element only when it changes state, then let it hold still. No idle drift, no orbiting, no floating particles, no constant zoom.
-4. **No cuts that jump.** Do not swap what a screen shows from one frame to the next. Prefer **shared-element morphs**: one element changes shape and role (input → frame → storyboard → timeline → app → progress bar → logo).
-5. **The video fits the music, measurably.** One continuous excerpt (never splice), chosen with `analyze.mjs --fit`; every moment is a `cue()` on `M.bar(n)` or a hit; `node render.mjs sync` must pass. Claude cannot hear: never guess timing, measure it, and give the user a preview with music.
-6. **A story in plain words.** One motif, sentences people would say, one accent word. No hype, no emoji, no exclamation marks.
+4. **No glow, ever.** No glowing circles or orbs behind the content, no radial "spotlight", no bokeh, no aurora gradients, no neon or coloured shadows, no frosted glass, no gradient text, no oval vignette. Users name these first when a video "looks AI". The background is flat (the brand's dark or light colour), or real: the product UI full-bleed, real footage, a real 3D object. Depth comes from scale, layering and focus, not from light blobs. `node render.mjs lint` finds all of these.
+5. **No cuts that jump.** Do not swap what a screen shows from one frame to the next. Prefer **shared-element morphs**: one element changes shape and role (input → frame → storyboard → timeline → app → progress bar → logo).
+6. **The video fits the music, measurably.** One continuous excerpt (never splice), chosen with `analyze.mjs --fit`; every moment is a `cue()` on `M.bar(n)` or a hit; `node render.mjs sync` must pass. Claude cannot hear: never guess timing, measure it, and give the user a preview with music.
+7. **A story in plain words.** One motif, sentences people would say, one accent word. No hype, no emoji, no exclamation marks.
 
 Read `references/anti-ai.md` before designing anything, and `examples/plugin-trailer/` (in the plugin root) for a complete approved example of the modern style.
 
@@ -21,7 +22,8 @@ Read `references/anti-ai.md` before designing anything, and `examples/plugin-tra
 |---|---|---|
 | Camera | locked | slow, purposeful moves between places in a 3D space |
 | Transitions | shared-element morphs on the bar | camera moves that land on the bar, or morphs |
-| Look | flat near-black (or light), a static dot grid, big tight type, one accent | one light source, depth of field, subtle grain |
+| Look | flat dark or light background (optionally a static dot grid), big tight type, one accent | real footage or a real 3D object lit by one key light, depth of field, grain, at most a straight-edge vignette (0.3) |
+| Never | glow, orbs, bokeh, gradients behind content | glow, orbs, floating particles, lens flares |
 | Easing | `STD`/`EMPH`/`ACC` (cubic-bezier), then stillness | `E.expoInOut` for moves, then stillness |
 | Flashes | none | at most 0.15, only on the biggest hit |
 
@@ -34,50 +36,59 @@ engine.js      P(), E.*, bezier() with STD/EMPH/ACC presets, mv(), R()/path()/se
                spring(), rng(), Grid (BPM), kt()/ktAnim() kinetic type, camAt()/applyCam() camera,
                Mood, scene(), flashAt(), setDuration(), setMood(), ready()
 timeline.js    the project (the shipped one is an EXAMPLE to replace)
-render.mjs     sheet | stills | strip | sync | preview | play | video (1080p60; --scale=2 for 4K only on request); --hud;
+render.mjs     lint | sheet | stills | strip | sync | preview | play | video (1080p60; --scale=2 for 4K only on request); --hud;
                video --alpha = transparent overlay.mov for titles over real footage (used by the motion-edit skill)
-audio/         analyze.mjs (beats, bars, phrases, hits, --fit), sfx.mjs (sound design on cues), mix.mjs (two-pass -14 LUFS)
+audio/         analyze.mjs (beats, bars, phrases, hits, --fit), audition.mjs (3 excerpts to choose by ear),
+               sfx.mjs (sound design on cues), mix.mjs (two-pass -14 LUFS)
 ```
 The API is in `references/engine.md`.
 
 ## Workflow
 
-### 1. Intake: ask, do not guess
-Taste cannot be measured, so ask. In real sessions most rejected versions came from a guess that one question would have prevented. Ask in **one message**, with numbered questions, and use the multiple-choice question tool if there is one, with the recommended option first. Skip anything the request already answers.
+### 1. Intake: two short rounds of questions
+Taste cannot be measured, so ask. Most rejected versions came from a guess that one question would have prevented. Use the multiple-choice question tool if there is one: every question gets 2–4 **concrete** options (recommended first), so the user can answer with clicks. Skip anything the request already answers. Never ask more than 6 questions at once.
 
-1. **Goal and audience.** What should a viewer feel or do afterwards? Where will it run (YouTube, TikTok, a website, an ad, private)?
-2. **Reference.** "Do you have a video that looks the way you want? Paste a link." This is the most useful question. If the user gives one, download it (ask first), measure it with contact sheets and scene cuts, and follow its language.
-3. **Style.** Modern (locked camera, morphs) or cinematic (camera through a 3D space)? 2D, 3D or a mix?
-4. **Content.** Which 3–5 moments or features must be in it? Which must not? Is there a story, a joke or a twist?
-5. **Text.** On-screen headlines or none? Which language? A voice-over (a real recording, or text-to-speech only if the user wants it)?
-6. **Music.** A specific track, or "you choose"? If you choose: what mood, what tempo, with or without vocals?
-7. **Format.** Length (30–60 s), 16:9 or 9:16, 1080p (4K only on request).
-8. **Launch details.** A date, CTA or URL?
+**Round 1, before anything is built:**
+1. **Where will it run, and what should the viewer do afterwards?** (options: a launch post on X or LinkedIn, a website hero, a TikTok/Reels/Shorts clip, an App Store preview, a YouTube ad). This sets the format, the length and the first 2 seconds.
+2. **A reference.** "Paste a video that feels the way you want, even from another brand." The most useful question. If there is none, offer 3 described looks instead (for example *dark and quiet: big type and the product UI*; *light and spacious: white space and one object*; *editorial: real footage, film grain and a voice*).
+3. **What must it NOT look like?** (options: "AI-generated, glowing", "a corporate slideshow", "a busy TikTok", "a feature list"). What people reject tells you more than what they like.
+4. **The one moment.** Which 1–3 moments or features must be in it, and which is the climax? Is there a story, a joke or a twist?
+5. **Background and look.** (options: flat dark, flat light, the product UI full-bleed, real footage). Never offer glow or gradient backgrounds.
+6. **Music direction.** (options: "choose 3 and I pick by ear", "my own track", "no music, only sound design"). If you choose: which energy (calm and confident, building, driving), with or without vocals?
 
-Write on-screen text in the language of the product's public channels, and talk to the user in their own language.
+Defaults when nothing else is asked: 16:9, 1080p60, 30–45 s, on-screen text in the language of the product's public channels. Talk to the user in their own language.
+
+**Round 2, after research and before animating:** show 3 **style frames** (step 4) and the **music audition** (step 3), and let the user pick one of each. These two choices decide most of the result, and they cost minutes instead of a rebuild.
 
 **Ask again at these points:**
-- after the storyboard (show it and ask: "Is this the story?");
-- after the first preview with sound;
-- whenever a part is rejected. Ask what is wrong, with concrete options. If a part is rejected **twice**, ask for a reference before building it again.
+- after the storyboard ("Is this the story?");
+- after the blocking preview, and after the first full preview with sound;
+- whenever a part is rejected. Ask what is wrong, with 3–4 concrete options (too busy, too slow, wrong mood, does not fit the music, looks AI). If a part is rejected **twice**, ask for a reference before building it again.
 
 Never interpret "new" as "reuse what exists".
 
 ### 2. Research: real assets and real UI (never skip)
-See `references/brand-and-ui.md`: the logo SVG, the fonts, the colours, the real components and copy, the claims you may make, the product's own sounds, and the release status.
+See `references/brand-and-ui.md`: the logo SVG, the fonts, the colours, the real components and copy, the claims you may make, the product's own sounds, and the release status. If the user gave a reference video, download it (ask first) and measure it: shot lengths (ffmpeg scene cuts), the background, the type size and weight, the number of colours, how the camera moves, and the tempo of the music. Write those numbers down and follow them.
 
-### 3. Music
-See `references/sound.md`. Use a licensed, public-domain or CC BY recording (for example Scott Buckley, CC BY 4.0). A synthesised score is the last resort. Ask before any download. Then let the tools choose the excerpt; do not guess:
+### 3. Music: an audition, the user chooses by ear
+Claude cannot hear. So do not pick one track and hope. Find **3 candidates** with a clean licence (`references/sound.md` lists sources and which genre fits which style), ask before downloading them, and let the user choose:
 ```bash
-node audio/analyze.mjs full-track.mp3 --fit=43      # ranked excerpts: start on a phrase, biggest hit at 70-90 %, ends in silence
-ffmpeg -ss <start> -t <length + tail> -i full-track.mp3 -af afade=t=in:d=0.8 audio/music.wav
+node audio/audition.mjs a.mp3 b.mp3 c.mp3 --fit=40   # the best-fitting 40 s of each -> out/audition/1-a.mp3 ...
+node audio/audition.mjs one.mp3 --fit=40 --top=3     # or the 3 best excerpts of one track
+```
+Send the MP3s (they play inline) with the list it prints (start, where the biggest hit lands, the energy per 2 s) and ask "1, 2 or 3?". Then cut the chosen excerpt and analyse it:
+```bash
+ffmpeg -ss <start> -t <length + tail> -i chosen.mp3 -af afade=t=in:d=0.8 audio/music.wav
 node audio/analyze.mjs audio/music.wav              # the grid for THIS excerpt: beats, bars, phrases, hits, musicEnd
 ```
+Pick by **shape**, not by name: a calm start for the setup, a rise into the climax, the biggest hit on the payoff (the logo or the key feature), and room at the end for the end card.
 
-### 4. Storyboard
-Write `STORYBOARD.md` (bar | time | the element is… | what happens | words) and show it. See `references/story.md`. Plan in bars, not seconds: every state change on a bar, the logo on `M.hit(0)` (the biggest hit), the end card after `musicEnd`.
+### 4. Storyboard and style frames
+Write `STORYBOARD.md` (bar | time | the element is… | what happens | words) and show it. See `references/story.md`. Plan in bars, not seconds: every state change on a bar, the payoff on `M.hit(0)` (the biggest hit), the end card after `musicEnd`.
 
-### 5. Build
+Then make **3 style frames**: still frames of the key moments (the opening, the climax, the end card) with the real brand, the real UI and the chosen background. Build them as static scenes and render them with `node render.mjs stills 0.5,20,40`. If the user is unsure about the look, make the same frame in 2–3 looks side by side. Ask "Is this the look?" before animating anything: changing a still costs a minute, changing an animated video costs an hour.
+
+### 5. Build in passes
 ```bash
 node "<skill-folder>/scripts/new-project.mjs" "<target-folder>"
 ```
@@ -87,10 +98,16 @@ Timing comes from the music, never typed by hand:
 const M = await loadMusic();                                   // audio/analysis.json
 const T = cues({ frame: M.bar(1), board: M.bar(2), app: M.bar(5), logo: M.hit(0), END: M.musicEnd + 6 });
 ```
-Hard technical rules: everything follows from `t`. No `Math.random` (use `rng`), no CSS transitions or animations, no `requestAnimationFrame`, no `Date.now()`.
+Build it the way motion designers do, in three passes, and look at the result after each one:
+1. **Blocking.** Every element in its place at each cue, with simple moves and no polish. Render `node render.mjs preview` and check only the story and the timing against the music. Show it to the user if the story is not settled yet.
+2. **Motion.** Easing (`STD`/`EMPH`/`ACC`, `expoInOut` for camera moves), shared-element morphs, moves that land on the bar, and stillness after every move.
+3. **Detail.** Type (tracking, line breaks, one accent word), live UI details (typing, arriving messages, counters), sound design on the cues, and the end card.
+
+Hard technical rules: everything follows from `t`. No `Math.random` (use `rng`), no CSS transitions or animations, no `requestAnimationFrame`, no `Date.now()`. `node render.mjs lint` must be clean: it finds glow, radial gradients, bokeh, coloured shadows, frosted glass, gradient text, emoji, idle wobble and CSS animation. The final render stops when lint finds an error.
 
 ### 6. Review (several rounds)
 ```bash
+node render.mjs lint                       # the "AI look": glow, orbs, bokeh, neon shadows, emoji, idle wobble: must be clean
 node render.mjs sync                       # every cue against the beats, bars and hits: must say "All cues sit on the beat"
 node render.mjs sheet 16 --hud             # contact sheet; --hud prints time, bar.beat, cue and waveform on every still
 node render.mjs strip 3.02,6.02,9.02 --hud # filmstrip of 12 frames around EVERY transition

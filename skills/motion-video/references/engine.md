@@ -41,8 +41,8 @@ setDuration(T.end);
 ## Scenes
 ```js
 scene("L-open", 0, T.beatIn, (t, local) => { ... });   // layer #L-open is shown and drawn in [t0, t1)
-flashAt(T.drop, 0.5);                                   // flash on a big moment (short, do not overdo it)
-setMood((t) => { Mood.light = ...; Mood.gx = ...; Mood.bokeh = ...; Mood.tint = [40,90,230]; });
+flashAt(T.drop, 0.12);                                  // cinematic style only, on the biggest hit; never in the modern style
+setMood((t) => { Mood.base = "#0b0c0e"; Mood.light = 0.5; Mood.from = "top"; });
 ready();                                                // last line of timeline.js (waits for fonts)
 ```
 Layers may overlap in time for crossfades; in that case, control the opacity yourself in the draw functions.
@@ -67,7 +67,9 @@ applyCam($("#appCam"), cam, t);   // the element must sit in a .persp parent (pe
 `applyCam` adds **motion blur** automatically, based on the real screen velocity. `dof(depth, focus)` returns a blur value for depth of field: set `el.style.filter = blur(${dof(z, focus)}px)` on objects at different depths.
 
 ## Atmosphere (Mood)
-`Mood.base` (background colour, near-black), `tint` [r,g,b] (light colour), `light` 0–1, `gx/gy` (light position 0–1), `radius`, `bokeh` 0–1, `bokehTint`, `drift` (the bokeh moves with the camera), `grain` (default 0.06), `vignette` (0.55).
+`Mood.base`: the flat background colour (the brand's dark or light background). `light` 0–1 with `from` ("top", "bottom", "left", "right") and `tint` [r,g,b]: one soft **linear** falloff, like light on a wall, never a circle. `grain` 0–0.08 (default 0.04; it also hides banding). `vignette` 0–0.35 (default 0): darkens the edges in straight lines, for the cinematic style only.
+
+Removed in 4.0 because they look AI-made: the radial light (`gx`, `gy`, `radius`), `bokeh`, `bokehTint` and `drift`. Setting them prints a warning and draws nothing. `node render.mjs lint` lists them.
 
 ## Rendering
 - `node render.mjs sheet 16` makes a contact sheet of 16 frames (`stills/sheet.jpg`).

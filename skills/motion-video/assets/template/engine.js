@@ -174,50 +174,40 @@ function applyCam(el, path, t, extraBlur = 0) {
 /** depth of field: blur grows with distance from the focal plane (px of "depth") */
 const dof = (depth, focus = 0, strength = 0.012) => Math.min(24, Math.abs(depth - focus) * strength);
 
-/* ---------- atmosphere: light, bokeh, grain ---------- */
+/* ---------- atmosphere: background, grain, edge darkening ----------
+   Deliberately plain. Glowing orbs, radial "spotlights", bokeh circles and oval vignettes were
+   removed in 4.0: users named them as the first thing that makes a video look AI-made.
+   The background is a flat colour, optionally with ONE soft linear falloff (like light on a wall),
+   never a circle. Depth comes from the content: real UI, real footage, type, scale and layering. */
 const Mood = {
-  base: "#04060a", // near-black, never pure #000 in a lit scene
-  tint: [40, 90, 230], // colour of the key light
-  light: 0, gx: 0.5, gy: 0.5, radius: 0.65,
-  bokeh: 0, bokehTint: [120, 155, 255], drift: 0,
-  grain: 0.06, vignette: 0.55,
+  base: "#0b0c0e", // flat background (near-black, or the brand's light background)
+  light: 0, // 0-1: a soft LINEAR falloff, brighter at `from`; no centre, no circle
+  from: "top", // "top" | "bottom" | "left" | "right"
+  tint: [255, 255, 255], // colour of that falloff; keep it neutral or very close to the base
+  grain: 0.04, // film grain, also hides banding; 0-0.08
+  vignette: 0, // 0-0.35: darkens the four edges in straight lines (cinematic only)
 };
-const _motes = (() => {
-  const r = rng(99);
-  return Array.from({ length: 46 }, () => ({ x: r(), y: r(), z: 0.2 + r() * 0.8, r: 4 + r() * 26, sp: 0.2 + r() * 0.8, ph: r() * TAU }));
-})();
+const _removedMood = ["bokeh", "bokehTint", "drift", "gx", "gy", "radius"];
+let _warnedMood = false;
 function drawAtmosphere(t, frame) {
+  if (!_warnedMood && _removedMood.some((k) => Mood[k])) {
+    _warnedMood = true;
+    console.warn(`Mood.${_removedMood.find((k) => Mood[k])} was removed: no glow circles or bokeh. Use a flat Mood.base (and at most Mood.light as a linear falloff).`);
+  }
   const bg = $("#fx-bg").getContext("2d");
   bg.fillStyle = Mood.base;
   bg.fillRect(0, 0, 960, 540);
   if (Mood.light > 0.001) {
-    const [r, g, b] = Mood.tint, cx = Mood.gx * 960, cy = Mood.gy * 540;
-    const gr = bg.createRadialGradient(cx, cy, 0, cx, cy, 960 * Mood.radius);
-    gr.addColorStop(0, `rgba(${r},${g},${b},${0.55 * Mood.light})`);
-    gr.addColorStop(0.35, `rgba(${(r * 0.5) | 0},${(g * 0.5) | 0},${(b * 0.55) | 0},${0.28 * Mood.light})`);
-    gr.addColorStop(1, "rgba(0,0,0,0)");
+    const [r, g, b] = Mood.tint;
+    const dir = { top: [0, 0, 0, 540], bottom: [0, 540, 0, 0], left: [0, 0, 960, 0], right: [960, 0, 0, 0] }[Mood.from] ?? [0, 0, 0, 540];
+    const gr = bg.createLinearGradient(...dir);
+    gr.addColorStop(0, `rgba(${r},${g},${b},${0.09 * Math.min(1, Mood.light)})`);
+    gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
     bg.fillStyle = gr;
     bg.fillRect(0, 0, 960, 540);
   }
-  const bk = $("#fx-bokeh").getContext("2d");
-  bk.clearRect(0, 0, 1920, 1080);
-  if (Mood.bokeh > 0.001) {
-    const [r, g, b] = Mood.bokehTint;
-    for (const m of _motes) {
-      const x = (((m.x * 1920 + t * 14 * m.sp * m.z - Mood.drift * 900 * m.z) % 2100) + 2100) % 2100 - 90;
-      const y = m.y * 1080 + Math.sin(t * 0.4 * m.sp + m.ph) * 30;
-      const rad = m.r * (0.6 + m.z);
-      const a = Mood.bokeh * (0.06 + 0.12 * m.z) * (0.7 + 0.3 * Math.sin(t * 1.3 + m.ph));
-      const gr = bk.createRadialGradient(x, y, 0, x, y, rad);
-      gr.addColorStop(0, `rgba(${r},${g},${b},${a})`);
-      gr.addColorStop(0.7, `rgba(${r},${g},${b},${a * 0.5})`);
-      gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
-      bk.fillStyle = gr;
-      bk.beginPath();
-      bk.arc(x, y, rad, 0, TAU);
-      bk.fill();
-    }
-  }
+  const bk = document.getElementById("fx-bokeh"); // older projects still have this canvas: keep it empty
+  if (bk) bk.getContext("2d").clearRect(0, 0, bk.width, bk.height);
   const gc = $("#fx-grain").getContext("2d");
   const img = gc.createImageData(480, 270), d = img.data, r = rng(frame * 7919 + 1);
   for (let i = 0; i < d.length; i += 4) {
@@ -227,7 +217,7 @@ function drawAtmosphere(t, frame) {
   }
   gc.putImageData(img, 0, 0);
   $("#fx-grain").style.opacity = Mood.grain;
-  $("#fx-vignette").style.opacity = Mood.vignette;
+  $("#fx-vignette").style.opacity = Math.min(0.35, Mood.vignette);
 }
 
 /* ---------- scenes, flashes, fades ---------- */

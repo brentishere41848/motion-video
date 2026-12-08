@@ -109,7 +109,7 @@ Write the plan first: for each bar, the shot, why it is there, and the line of t
 | `letterbox` | for example `2.39` |
 | `voice`, `duck`, `words`, `wordStyle` | see step 5 |
 | `captions` | small serif lines with fades (cinematic style) |
-| `titleCard` | a self-made title in a thin font with a soft glow |
+| `titleCard` | a self-made title in a thin font (no glow unless the user asks: `"glow": 16`) |
 | `allowBlack`, `ignoreSourceCuts` | per clip, only when a fade from black or a morph across a cut is intended |
 
 **Rules that `check` enforces.** Do not argue with them:

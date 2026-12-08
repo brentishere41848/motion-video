@@ -14,10 +14,10 @@ const T = cues({ send: 1.93, board: M.bar(5), track: 10.2, film: 14.6, storm: 16
 const END = 43.6;
 setDuration(END, 0.5, 2.2);
 setMood((t) => {
-  Mood.base = [5, 6, 8]; Mood.tint = [242, 179, 91]; Mood.bokeh = 0; Mood.grain = 0.05; Mood.vignette = 0.6;
-  Mood.light = 0.12 + 0.18 * mv(t, T.storm, 1.2) * (1 - mv(t, T.make3d, 1)); Mood.gx = 0.62; Mood.gy = 0.45;
+  Mood.base = "#050608"; Mood.tint = [242, 179, 91]; Mood.from = "top"; Mood.grain = 0.05; Mood.vignette = 0.25;
+  Mood.light = 0.3 + 0.5 * mv(t, T.storm, 1.2) * (1 - mv(t, T.make3d, 1)); // a linear falloff from the top, no circle
 });
-flashAt(T.mark, 0.12, 6);
+flashAt(T.mark, 0.12, 6); // lint-ok: cinematic, the biggest hit only
 
 /* ---------- the short film: six real shots, as frame sequences (film/s1..s6, 30 fps, 3 s each) ---------- */
 const SHOTS = ["01 · The lighthouse", "02 · The island", "03 · The keeper", "04 · The storm", "05 · Alone", "06 · Night"];

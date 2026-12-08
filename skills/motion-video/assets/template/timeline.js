@@ -13,13 +13,10 @@ const T = {
   logo: Grid.bar(5) + 1, end: 16,
 };
 setDuration(T.end);
-flashAt(T.three, 0.35);
-
+// No flashes, no glow, no bokeh: a flat background with one soft linear falloff from the top.
 setMood((t) => {
-  Mood.light = t < T.drop ? P(t, 0.3, 2.2) * 0.5 : t < T.logo ? 0.6 : 0.35;
-  Mood.gx = t < T.three ? 0.6 + Math.sin(t * 0.3) * 0.05 : 0.5;
-  Mood.bokeh = t < T.drop ? P(t, 0.8, 2.5) * 0.5 : 0.35;
-  Mood.drift = P(t, T.app, T.three) * 0.6;
+  Mood.light = 0.6 * E.cubicInOut(P(t, 0.3, 1.5));
+  Mood.vignette = 0.2;
 });
 
 /* ---- 1. cold open: one motif (a blinking cursor), then one sentence ---- */
@@ -36,8 +33,8 @@ scene("L-open", 0, T.drop + 0.2, (t) => {
 kt($("#kt2"), "Write it *down.*");
 const typedText = "Arrive Friday evening. Dinner at the little place near the tram stop Ana keeps talking about, then a walk up to the miradouro.";
 const cam2 = [
-  { t0: T.app, t1: T.push, a: { s: 0.82, fx: 960, fy: 540, ry: -18, rx: 6, oy: 40 }, b: { s: 0.95, fx: 960, fy: 520, ry: -9, rx: 3 }, ease: E.expoOut },
-  { t0: T.push, t1: T.three, a: { s: 0.95, fx: 960, fy: 520, ry: -9, rx: 3 }, b: { s: 1.35, fx: 1010, fy: 470, ry: -4, rx: 1 }, ease: E.sine },
+  { t0: T.app, t1: T.push, a: { s: 0.82, fx: 960, fy: 540, ry: -18, rx: 6, oy: 40 }, b: { s: 0.95, fx: 960, fy: 520, ry: -9, rx: 3 }, ease: E.expoInOut },
+  { t0: T.push, t1: T.three, a: { s: 0.95, fx: 960, fy: 520, ry: -9, rx: 3 }, b: { s: 1.35, fx: 1010, fy: 470, ry: -4, rx: 1 }, ease: E.expoInOut },
 ];
 scene("L-app", T.app, T.three, (t) => {
   applyCam($("#appCam"), cam2, t);
@@ -47,12 +44,12 @@ scene("L-app", T.app, T.three, (t) => {
   ktAnim($("#kt2"), t, T.app + 0.5, T.three - 0.5);
 });
 
-/* ---- 3. real 3D: a field of floating pages the camera flies through ---- */
+/* ---- 3. real 3D: a still wall of pages the camera passes once (nothing floats or spins) ---- */
 const renderer = new THREE.WebGLRenderer({ canvas: $("#gl"), antialias: true, alpha: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);
 renderer.setSize(1920, 1080, false);
 const scene3 = new THREE.Scene();
-scene3.fog = new THREE.Fog(0x04060a, 6, 26);
+scene3.fog = new THREE.Fog(0x0b0c0e, 14, 40);
 const camera = new THREE.PerspectiveCamera(38, 1920 / 1080, 0.1, 100);
 scene3.add(new THREE.AmbientLight(0xffffff, 0.5));
 const key = new THREE.DirectionalLight(0xbfd0ff, 2.2); key.position.set(3, 5, 6); scene3.add(key);
@@ -60,18 +57,16 @@ const r3 = rng(21);
 const pages = [];
 const pageGeo = new THREE.BoxGeometry(1.4, 1.9, 0.015);
 for (let i = 0; i < 140; i++) {
-  const m = new THREE.Mesh(pageGeo, new THREE.MeshStandardMaterial({ color: 0xe9edf5, roughness: 0.55, metalness: 0 }));
-  m.userData = { x: (r3() - 0.5) * 14, y: (r3() - 0.5) * 8, z: -r3() * 40, rx: r3() * TAU, ry: r3() * TAU, sp: 0.3 + r3() };
+  const m = new THREE.Mesh(pageGeo, new THREE.MeshStandardMaterial({ color: 0x9aa1ae, roughness: 0.6, metalness: 0 }));
+  const col = i % 14, row = Math.floor(i / 14) % 5, layer = Math.floor(i / 70);
+  m.position.set((col - 6.5) * 1.9, (row - 2) * 2.5, -22 - layer * 10 - r3() * 0.4); // behind where the camera stops
+  m.rotation.set(0, (r3() - 0.5) * 0.06, 0); // a hair of fixed variation: real paper is never perfectly aligned
   scene3.add(m); pages.push(m);
 }
 kt($("#kt3"), "Keep *everything.*");
 scene("L-3d", T.three, T.logo, (t, local) => {
-  for (const p of pages) {
-    const u = p.userData;
-    p.position.set(u.x + Math.sin(local * u.sp + u.rx) * 0.3, u.y + Math.cos(local * u.sp * 0.8 + u.ry) * 0.3, u.z);
-    p.rotation.set(u.rx + local * 0.25 * u.sp, u.ry + local * 0.18 * u.sp, 0);
-  }
-  camera.position.set(Math.sin(local * 0.3) * 0.6, 0.2, 6 - E.cubicInOut(P(local, 0, T.logo - T.three)) * 20);
+  // one purposeful move that eases in and out and lands on the logo bar; no wobble
+  camera.position.set(0, 0.2, 6 - E.expoInOut(P(local, 0, T.logo - T.three)) * 20);
   camera.lookAt(0, 0, camera.position.z - 10);
   renderer.render(scene3, camera);
   ktAnim($("#kt3"), t, T.three + 1.2, T.logo - 0.4, { stagger: 0.09 });
@@ -85,12 +80,12 @@ scene("L-end", T.logo, T.end + 1, (t) => {
   $("#logo .lp").style.strokeDasharray = `${d} 1`;
   $("#logo .lp").style.transform = `rotate(${(1 - d) * -120}deg)`;
   $("#logo .lp").style.transformOrigin = "100px 100px";
-  const c = spring(t - (T.logo + 0.9), 2.4, 0.4);
+  const c = E.expoOut(P(t, T.logo + 0.9, T.logo + 1.5)); // precise, no bounce
   $("#logo .lp2").style.transform = `scale(${c})`;
   $("#logo .lp2").style.transformOrigin = "100px 100px";
   $("#logo").style.transform = `translateY(${-E.expoInOut(P(t, T.logo + 1.6, T.logo + 2.4)) * 40}px)`;
   ktAnim($("#ktName"), t, T.logo + 1.7, null, { stagger: 0.1, dur: 0.9 });
-  ktAnim($("#ktDate"), t, T.logo + 2.6, null, { blur: 4 });
+  ktAnim($("#ktDate"), t, T.logo + 2.6, null, { blur: 0 });
 });
 
 ready();

@@ -7,12 +7,13 @@
 //   node render.mjs video --from=10 --to=14 --fps=30 --out=out/test.mp4
 //   node render.mjs preview                     -> out/preview.mp4: fast 540p30 WITH music and a HUD (time, bar.beat, cue, waveform)
 //   node render.mjs sync                        -> checks every cue() against the beats, bars and hits of the music
+//   node render.mjs lint                        -> finds the "AI look" in index.html/timeline.js: glow circles, bokeh, emoji, neon shadows, idle wobble
 //   node render.mjs play [--port=4173]          -> live player with music in the browser: http://127.0.0.1:4173/index.html?play
 //   node render.mjs video --alpha               -> out/overlay.mov: transparent background (ProRes 4444) for titles over real footage (edit skill)
 //   --hud adds the HUD to stills, sheet, strip or video; --workers=N renders N parts in parallel (default: half the cores, max 8).
 //   Uses the GPU by default; set RENDER_GPU=0 to force software rendering.
 import { createServer } from "node:http";
-import { createReadStream, existsSync, mkdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { createReadStream, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { spawnSync, spawn } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
@@ -38,6 +39,70 @@ const ext = alpha ? ".mov" : ".mp4";
 const defaultOut = isPreview ? "out/preview.mp4" : alpha ? "out/overlay.mov" : "out/video.mp4";
 const part = flag("part", null); // "k/N" when running as a worker
 const workers = Number(flag("workers", Math.max(1, Math.min(8, Math.floor(os.cpus().length / 2)))));
+
+/* ---------- lint: the look that users call "AI-made", found in the source ---------- */
+// A shadow is a glow when it has a blur of 8 px or more and its colour is not dark.
+// (Black drop shadows under cards and 1 px hairlines are fine.)
+function glowShadow(line) {
+  for (const m of line.matchAll(/(?:text|box)-shadow\s*:\s*([^;"}]+)/gi)) {
+    const parts = m[1].split(/,(?![^(]*\))/);
+    for (const p of parts) {
+      const lengths = p.replace(/[a-z-]+\([^)]*\)|#[0-9a-f]+/gi, " ").trim().split(/\s+/).filter((x) => /^-?\d*\.?\d+(px)?$/.test(x));
+      const blur = Math.abs(parseFloat(lengths[2] ?? "0")); // x, y, blur (, spread)
+      if (blur < 8) continue;
+      const rgb = p.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+      const hex = p.match(/#([0-9a-f]{3}|[0-9a-f]{6})\b/i);
+      let c = null;
+      if (rgb) c = rgb.slice(1, 4).map(Number);
+      else if (hex) { const h = hex[1].length === 3 ? hex[1].replace(/./g, "$&$&") : hex[1]; c = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); }
+      else if (/var\(--accent|currentColor/i.test(p)) return true;
+      if (c && Math.max(...c) > 60) return true;
+    }
+  }
+  return false;
+}
+function lint() {
+  const files = ["index.html", "timeline.js"].filter((f) => existsSync(path.join(here, f)));
+  const rules = [
+    // a radial gradient is a glow, except a tiny repeated dot (a dot grid: stops of 3 px or less)
+    [(line) => /createRadialGradient\(/.test(line) || [...line.matchAll(/radial-gradient\(([^;]*?)\)\s*[,;"]/g)].some((m) => !/(^|[\s,])(0?\.?\d|[1-3](\.\d+)?)px\b/.test(m[1])), "error", "a radial gradient: glowing circles and orbs look AI-made. Use a flat background, or Mood.light (a linear falloff)"],
+    [/conic-gradient\(/, "error", "a conic gradient (aurora or ray burst)"],
+    [/Mood\.(bokeh|bokehTint|drift|gx|gy|radius)\b/, "error", "Mood.bokeh/drift/gx/gy/radius were removed: no bokeh circles, no drifting light"],
+    [(line) => glowShadow(line), "error", "a coloured or light shadow with a blur is a neon glow. Shadows are dark and only under objects"],
+    [/drop-shadow\([^)]*(rgba?\((?!\s*0\s*,\s*0\s*,\s*0)|#(?!000))/i, "error", "a coloured drop-shadow is a glow"],
+    [/backdrop-filter\s*:\s*blur/, "warn", "frosted-glass cards are a stock AI look; use solid panels like the real product"],
+    [/background-clip\s*:\s*text/, "warn", "gradient text is a stock AI look; use one solid accent colour"],
+    [/mix-blend-mode\s*:\s*(screen|plus-lighter|color-dodge|lighten)/, "warn", "a light blend mode usually makes a glow"],
+    [/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u, "error", "an emoji: use real icons from the product, or none"],
+    [/\bMath\.random\(|\bDate\.now\(|requestAnimationFrame|@keyframes|\banimation\s*:|\btransition\s*:/, "error", "non-deterministic or CSS animation: every frame must follow from t"],
+    [/\bspring\(/, "warn", "a spring bounce: prefer precise easing (STD, EMPH, expoOut) in the modern style"],
+    [/\bflashAt\(/, "warn", "a flash: none in the modern style, at most 0.15 and only on the biggest hit in the cinematic style"],
+    [/\bblur:\s*[1-9]/, "warn", "a blurry type reveal: use crisp mask reveals (blur: 0)"],
+    [/Math\.(sin|cos)\(\s*(t|local)\s*\*/, "warn", "a sine on time usually means idle wobble or drift; move things only when they change state"],
+    [/\bkt\([^)]*!["'`]/, "warn", "an exclamation mark in on-screen text reads as hype"],
+  ];
+  let errors = 0, warns = 0;
+  for (const f of files) {
+    const lines = readFileSync(path.join(here, f), "utf8").split(/\r?\n/);
+    lines.forEach((line, i) => {
+      if (/lint-ok/.test(line)) return; // a deliberate, reviewed exception
+      for (const [re, level, msg] of rules) {
+        if (!(typeof re === "function" ? re(line) : re.test(line))) continue;
+        level === "error" ? errors++ : warns++;
+        console.log(`${level === "error" ? "✗" : "!"} ${f}:${i + 1}  ${msg}`);
+      }
+    });
+  }
+  console.log(errors || warns ? `lint: ${errors} error(s), ${warns} warning(s). Fix errors; review warnings (add "// lint-ok" to a line you have reviewed on purpose).` : "lint: clean (no glow, bokeh, emoji, idle motion or CSS animation found)");
+  return errors;
+}
+if (cmd === "lint") process.exit(lint() ? 1 : 0);
+if (!part && ["video", "sync", "sheet"].includes(mode) && !rest.includes("--no-lint")) {
+  if (lint() && mode === "video" && !isPreview && !rest.includes("--force")) {
+    console.log("Final render stopped: fix the lint errors first (or pass --force after the user has approved this look).");
+    process.exit(1);
+  }
+}
 
 /* ---------- orchestrator: split the video over parallel workers ---------- */
 if (mode === "video" && !part && workers > 1) {

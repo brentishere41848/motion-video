@@ -18,7 +18,11 @@ Most rejected versions were not bad technique. They were a wrong guess about tas
 | Looks like AI or amateur | Looks like professional motion design |
 |---|---|
 | Emoji used as icons, "icon badge" tiles | Real icons from the product, or none |
-| Aurora gradient blobs, neon glow, ray bursts | A flat near-black background (or one soft light) and one accent colour |
+| Aurora gradient blobs, neon glow, ray bursts | A flat background and one accent colour |
+| **A glowing circle or orb behind the content, a radial "spotlight", soft bokeh circles, an oval vignette** ("those circles make it look AI") | A flat dark or light background, or something real behind the content: the product UI full-bleed, footage, a real 3D object. Depth from scale, layering and focus. `node render.mjs lint` flags every radial gradient |
+| Coloured shadows around cards or text (a neon halo) | Shadows are dark and sit under objects; no glow around text |
+| Frosted-glass cards, gradient text, "shiny" sweeps across type | Solid panels like the real product; text in one solid colour with one accent word |
+| Epic orchestral music under a product demo | The genre that fits the video (`references/sound.md`), chosen by the user from 3 auditioned excerpts |
 | Hype words in capitals with screen shake | Plain sentences in sentence case, with one accent word |
 | Generic placeholder UI (grey bars, a "Real-time messages" card) | The real UI rebuilt, with real labels, names and times |
 | A redrawn logo that is "roughly" right | The real logo SVG, with its paths animated separately |
@@ -73,6 +77,7 @@ Most rejected versions were not bad technique. They were a wrong guess about tas
 8. **Ending.** Logo, name, and if relevant a date and URL, calm and at least 3 s long.
 9. **Sound.** About −14 LUFS integrated, peaks at or below −1 dBTP.
 10. **Technical.** No flicker (everything follows from `t`), no clipped text, no empty frames.
+11. **No glow.** `node render.mjs lint` is clean, and in the contact sheet nothing behind the content glows, pulses or floats.
 
 ## Checklist for edits (after every preview)
 1. **`check` is clean:** no source cuts, replays, reused frames, black frames, or cuts off the grid.

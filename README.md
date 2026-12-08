@@ -72,19 +72,19 @@ With the Claude Code plugin, the full names `/motion-video:motion-trailer`, `/mo
 
 ## How a project goes
 
-1. **It asks first.** Every command opens with a short list of questions: the goal, the style, the moments that must be in it, the music, the format and, above all, a reference video that has the feeling you want. It asks again after the plan, after the first preview and whenever you reject something. Most bad videos come from a wrong guess, and one question prevents it.
-2. **Real material.** For a product, it reads the repo or website for the real logo, fonts, colours, UI and copy, and rebuilds the interface as live HTML. For an edit, it scans every clip into camera shots and looks at a labelled contact sheet of each one.
-3. **Music first.** It picks music with a clean licence (or yours), asks before any download, and analyses it: tempo, bars, phrases, hits and the energy over time. It picks the excerpt by its shape (quiet for the story, a rise for the build, the outburst for the climax), and every moment in the video is placed on that grid.
-4. **A plan.** You get a storyboard in bars, or a cut list with the reason for every shot.
-5. **A preview with sound.** In seconds you get a 540p preview with the music and a HUD (time, bar and beat), as an MP4 and in a live player. The agent cannot hear, so you listen and decide.
-6. **Checks.** Built-in checks catch what makes a video look amateur: cues off the beat, cuts across a camera cut in the source, replays of the same moment, black frames, big hits without a cut, and a mix without music.
+1. **It asks first, in two short rounds.** Round 1, with clickable options: where the video will run, a reference video, what it must *not* look like, the one moment that matters, the background and the music direction. Round 2, before anything is animated: you pick the look from 3 style frames and the music from 3 excerpts.
+2. **Real material.** For a product, it reads the repo or website for the real logo, fonts, colours, UI and copy, and rebuilds the interface as live HTML. A reference video is measured: shot lengths, type, colours, tempo. For an edit, it scans every clip into camera shots and looks at a labelled contact sheet of each one.
+3. **Music by ear.** It finds 3 tracks with a clean licence in a genre that fits (minimal electronic for products, cinematic only for cinematic launches) and cuts the best-fitting excerpt of each. You listen and choose; the agent cannot hear. Then it measures the chosen excerpt: tempo, bars, phrases, hits and the energy over time.
+4. **A plan and style frames.** A storyboard in bars, then three still frames of the key moments in the real brand, so the look is settled before a single frame moves.
+5. **Built in passes, with a preview after each.** Blocking (story and timing on the music), then motion (easing, morphs, moves that land on the bar), then detail (type, live UI, sound). Every preview is a 540p MP4 with the music and a HUD (time, bar and beat), and a live player.
+6. **Checks.** `lint` rejects the "AI look" in the source: glowing circles and orbs, radial light, bokeh, neon shadows, frosted glass, gradient text, emoji and idle wobble. `sync` and `check` catch cues off the beat, cuts across a camera cut in the source, replays, black frames, big hits without a cut, and a mix without music.
 7. **The final render.** Parallel GPU rendering at 1080p60 (a 44 s video renders in about 30 s), mixed to −14 LUFS, plus a cover image and the music credits. Nothing is published or uploaded unless you say so.
 
 ## What "not AI-made" means here
 
 The rules come from real feedback on many rejected versions, and they are written down in [`anti-ai.md`](skills/motion-video/references/anti-ai.md):
 
-- **Animation:** the real logo and fonts, live UI instead of pasted screenshots, a locked camera that only moves with a purpose, shared-element morphs instead of jumpy cuts, no emoji icons, no neon glow and no hype words.
+- **Animation:** no glowing circles, orbs, bokeh or neon behind the content (a flat or real background instead), the real logo and fonts, live UI instead of pasted screenshots, a locked camera that only moves with a purpose, shared-element morphs instead of jumpy cuts, no emoji icons, no neon glow and no hype words.
 - **Sound:** a real recording rather than a synthetic bed, one continuous excerpt, every change on the music, real voices rather than text-to-speech, and no track that starts cold after silence.
 - **Edits:** calm 1.5–4 s shots with a strong look, one story in one context, every shot a new moment, text only over the person who says it, and flashes only on the biggest hits.
 
@@ -95,6 +95,7 @@ The rules come from real feedback on many rejected versions, and they are writte
 `skills/motion-video/assets/template/` is a project in which every frame is a pure function of time: `window.render(t)`. Playwright captures the frames in parallel on the GPU and ffmpeg encodes them.
 
 ```bash
+node render.mjs lint          # no glow, orbs, bokeh, neon shadows, emoji or idle wobble?
 node render.mjs sync          # is every cue on a beat or a measured hit?
 node render.mjs sheet 16      # contact sheet; --hud adds time, bar.beat and the cue
 node render.mjs strip 6.02    # 12 frames around a transition

@@ -13,8 +13,7 @@ body { font-family: "Inter", sans-serif; color: var(--text); -webkit-font-smooth
 .mono { font-family: "Mono", monospace; }
 #stage { position: absolute; inset: 0; overflow: hidden; background: #0a0a0b; }
 #dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px); background-size: 32px 32px; background-position: 16px 16px; }
-#glow { position: absolute; left: 360px; top: 140px; width: 1200px; height: 800px; background: radial-gradient(ellipse at center, rgba(242,179,91,.06), transparent 65%); }
-#fx-bg, #fx-bokeh, #fx-grain, #fx-vignette { display: none; }
+#fx-bg, #fx-grain, #fx-vignette { display: none; }
 #fx-flash { position: absolute; inset: 0; z-index: 52; background: #fff; opacity: 0; }
 #fx-fade { position: absolute; inset: 0; z-index: 53; background: #000; }
 .layer { position: absolute; inset: 0; display: none; }
@@ -44,7 +43,7 @@ body { font-family: "Inter", sans-serif; color: var(--text); -webkit-font-smooth
 </head>
 <body>
 <div id="stage">
-  <div id="dots"></div><div id="glow"></div>
+  <div id="dots"></div>
   <svg width="0" height="0" style="position:absolute"><defs id="fx-defs"></defs></svg>
   <canvas id="fx-bg" width="10" height="10"></canvas><canvas id="fx-bokeh" width="10" height="10"></canvas>
 

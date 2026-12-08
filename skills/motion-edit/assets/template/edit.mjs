@@ -295,7 +295,7 @@ function graph({ hud = false } = {}) {
   post.push(`trim=duration=${total.toFixed(4)}`);
   f.push(`[${acc}]${post.join(",")}[graded]`);
   let last = "graded";
-  // a self-made title with a soft glow ({ text, at, until, size, font, glow, tracking })
+  // a self-made title ({ text, at, until, size, font, tracking; glow only on request })
   if (E.titleCard) {
     const t = E.titleCard, a = pos(t.at), b = pos(t.until ?? total), fd = t.fade ?? 1.2;
     const fontFile = [t.font && path.resolve(root, t.font), "C:/Windows/Fonts/segoeuil.ttf", "C:/Windows/Fonts/seguisli.ttf", "/System/Library/Fonts/Supplemental/Futura.ttc",
@@ -306,8 +306,9 @@ function graph({ hud = false } = {}) {
       const size = Math.round((t.size ?? 0.12) * H);
       const al = `if(lt(t,${(a + fd).toFixed(3)}),(t-${a.toFixed(3)})/${fd},if(gt(t,${(b - fd).toFixed(3)}),(${b.toFixed(3)}-t)/${fd},1))`;
       f.push(`color=c=black@0.0:s=${W}x${H}:r=${fps}:d=${total.toFixed(4)},format=rgba,drawtext=${ff}:text='${text}':fontsize=${size}:fontcolor=${t.color ?? "white"}:x=(w-tw)/2:y=${t.y != null ? `${t.y}*h-th/2` : "(h-th)/2"}:alpha='${al}':enable='between(t,${a.toFixed(3)},${b.toFixed(3)})',split[tt][tg]`,
-        `[tg]gblur=sigma=${t.glow ?? 16},colorchannelmixer=aa=${t.glowStrength ?? 1.8}[tglow]`,
-        `[${last}][tglow]overlay=format=auto[tq]`, `[tq][tt]overlay=format=auto,format=yuv420p[ttl]`);
+        // no glow by default (a glow around text reads as AI-made); "glow": 16 only when the user asks for it
+        ...(t.glow ? [`[tg]gblur=sigma=${t.glow},colorchannelmixer=aa=${t.glowStrength ?? 1.8}[tglow]`, `[${last}][tglow]overlay=format=auto[tq]`] : [`[tg]nullsink`, `[${last}]null[tq]`]),
+        `[tq][tt]overlay=format=auto,format=yuv420p[ttl]`);
       last = "ttl";
     }
   }
